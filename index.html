@@ -500,10 +500,10 @@ function avatar(look,size){
 }
 
 /* ---------- players and leaderboard ----------
-   Leave these two empty and the leaderboard shows players on this device only.
-   Fill them in (see README.md) and everyone shares one leaderboard. */
-const LEADERBOARD_URL = "";
-const LEADERBOARD_KEY = "";
+   The shared leaderboard (Supabase). Empty these two and the leaderboard shows players on this device only.
+   See README.md. */
+const LEADERBOARD_URL = "https://tjgifbnrhfnspxgnmipk.supabase.co";
+const LEADERBOARD_KEY = "sb_publishable_m3KmhIZD5DXD7NxcsV3YRA_lMYi9oZT"; // publishable key: safe to be public
 
 let data = {current:null, players:{}};
 try { const d=JSON.parse(localStorage.getItem("wandlight-players")); if (d&&d.players) data=d; for (const k in data.players) data.players[k].look=data.players[k].look||randomLook(); } catch(e){}

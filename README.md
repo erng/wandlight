@@ -13,19 +13,13 @@ A Harry Potter trivia climb. Ten floors, twenty questions each, and one wrong an
 - Music and sound effects have separate on/off buttons.
 - To change the song, replace `music.mp3` with another file of the same name.
 
-## Turning on the shared leaderboard
+## The shared leaderboard
 
-Until you do this, the leaderboard only shows players on the same device.
+Names, avatars and floors are kept in a free Supabase project called `wandlight` (Singapore). The game uses its public, publishable key. Never put the secret key in this repository.
 
-1. Create a free project at https://supabase.com
-2. Open the SQL Editor, paste in everything from `leaderboard.sql` and run it once.
-3. Copy the project URL and the **publishable** key from Connect, or Settings > API Keys. Never use the secret key here.
-4. In `index.html`, search for `LEADERBOARD_URL` and paste both between the quotation marks:
+To move it to another Supabase project, run `leaderboard.sql` once in that project's SQL Editor, then change `LEADERBOARD_URL` and `LEADERBOARD_KEY` in `index.html`.
 
-```
-const LEADERBOARD_URL = "https://your-project.supabase.co";
-const LEADERBOARD_KEY = "sb_publishable_...";
-```
+Free projects pause after about a week with no activity. If the board stops loading, open the Supabase dashboard and restore the project.
 
 To remove a player, delete their row from `wandlight_players` in the Table Editor. Scores come from the player's browser, so a determined cheat could fake one.
 
