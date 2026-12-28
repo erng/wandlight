@@ -126,7 +126,6 @@ ui: {
  "That comeback link doesn't match any climber.": "ลิงก์นี้ไม่ตรงกับนักปีนคนไหนเลย",
  "Couldn't reach the leaderboard to bring your climber back. Check your connection and open the link again.": "เชื่อมต่อกระดานคะแนนไม่ได้ จึงพานักปีนของคุณกลับมาไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วเปิดลิงก์อีกครั้ง",
  "A Harry Potter trivia climb. Two towers, twenty floors, and every door is locked.": "เกมทายปัญหาแฮร์รี่ พอตเตอร์ สองหอคอย ยี่สิบชั้น และทุกประตูล็อกอยู่",
- "Every floor is a different game with 10 questions. You carry one spare candle, so one mistake is forgiven. The second sends you tumbling, but only to the start of your floor.": "แต่ละชั้นเป็นเกมไม่ซ้ำกัน ชั้นละ 10 ข้อ คุณมีเทียนสำรองหนึ่งเล่ม พลาดได้หนึ่งครั้ง ถ้าพลาดครั้งที่สองจะร่วงลงมา แต่แค่เริ่มชั้นเดิมใหม่",
  "Enter the second tower": "เข้าหอคอยที่สอง",
  "First tower": "หอคอยแรก",
  "Second tower": "หอคอยที่สอง",
@@ -154,7 +153,8 @@ ui: {
  "Two hundred questions and not one mistake. But look: a second tower has appeared across the hills, and it likes to play games.": "สองร้อยข้อไม่พลาดเลย แต่ดูนั่นสิ มีหอคอยที่สองโผล่มาหลังเนินเขา และมันชอบเล่นเกมด้วย",
  "{0} is glowing, and the stairs go up.": "{0}สว่างแล้ว และบันไดยังทอดขึ้นไปอีก",
  "See your towers": "ดูหอคอยของคุณ",
- "{0} of 10 right. You are still on floor {1}. You can miss one, but not two. The next try brings a fresh mix.": "ถูก {0} จาก 10 ข้อ คุณยังอยู่ชั้น {1} พลาดได้หนึ่งข้อ แต่สองไม่ได้ รอบหน้าจะได้คำถามชุดใหม่"
+ "Every floor is a different game with 10 questions. Get all 10 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.": "แต่ละชั้นเป็นเกมไม่ซ้ำกัน ชั้นละ 10 ข้อ ตอบถูกครบทุกข้อถึงจะปลดล็อกชั้นถัดไป ถ้าพลาดจะอยู่ชั้นเดิมแล้วเริ่มชั้นนั้นใหม่ ชั้นที่ผ่านแล้วไม่มีวันหาย",
+ "{0} of 10 right. You are still on floor {1}. The next door opens for all 10, and you will get a fresh mix of questions.": "ถูก {0} จาก 10 ข้อ คุณยังอยู่ชั้น {1} ต้องถูกครบ 10 ข้อประตูถัดไปถึงจะเปิด รอบหน้าจะได้คำถามชุดใหม่"
 },
 floors: [
 {name:"ประตูหน้า", q:[

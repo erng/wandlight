@@ -1208,7 +1208,7 @@ async function board(quiet){
 }
 
 
-const $ = id => document.getElementById(id), SECONDS = 20, PICK = 20, TOP = 10, ALL = 20;
+const $ = id => document.getElementById(id), SECONDS = 20, PICK = 20, SPARE = 0 /* mistakes forgiven per floor in the second tower */, TOP = 10, ALL = 20;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let floor = 0, round, i, results, failed, answered, tick;
 
@@ -1218,7 +1218,7 @@ const th = () => lang==="th" && window.THAI;
 const t = (text,...v) => ((th()&&THAI.ui[text])||text).replace(/\{(\d)\}/g,(_,n)=>v[n]);
 const room = n => n<TOP ? (th()?THAI.floors:FLOORS)[n] : (th()?THAI.games:GAMES)[n-TOP];
 const STATIC = []; { const w=document.createTreeWalker($("page"),NodeFilter.SHOW_TEXT); while(w.nextNode()){ const x=w.currentNode, k=x.data.trim(); if(k&&!x.parentNode.closest("#lang")) STATIC.push([x,k]); } }
-function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=3d67736c"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
+function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=85cc3872"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
 async function speak(to){
   if(to==="th") try { await loadThai(); } catch(e){ to="en"; }
   lang=to; document.documentElement.lang=to; try { localStorage.setItem("wandlight-lang",to) } catch(e){}
@@ -1334,7 +1334,7 @@ function tower(which){
   const done = passed();
   view = typeof which==="number" ? which : done>=TOP ? 1 : 0;
   show("start"); drawTower(done,view); $("place").hidden=true;
-  $("rules").textContent = view ? t("Every floor is a different game with 10 questions. You carry one spare candle, so one mistake is forgiven. The second sends you tumbling, but only to the start of your floor.") : t("Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.");
+  $("rules").textContent = view ? t("Every floor is a different game with 10 questions. Get all 10 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.") : t("Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.");
   $("climb").textContent = done===ALL ? t("Play the top floor again") : done===TOP ? t("Enter the second tower") : done ? t("Climb to floor {0}",done+1) : t("Knock on the front door");
   $("climb").onclick = () => begin(Math.min(done,ALL-1));
   $("reset").hidden = !done;
@@ -1411,7 +1411,7 @@ function deal(n){
   if(g<9) return from(g,10);
   return shuffle([...from(9,5), ...shuffle([0,1,2,3,4,5,6,7,8]).slice(0,5).flatMap(k=>from(k,1))]);
 }
-function begin(n){ floor=n; round=deal(n); i=0; results=[]; failed=false; misses=0; spare=n>=TOP?1:0; extraClues=8; drawSeal(n); show("quiz"); ask(); }
+function begin(n){ floor=n; round=deal(n); i=0; results=[]; failed=false; misses=0; spare=n>=TOP?SPARE:0; extraClues=8; drawSeal(n); show("quiz"); ask(); }
 function drawCandles(){
   $("candles").style.setProperty("--n",round.length+(spare?1:0));
   const row=round.map((_,n) => { const c=el("i","candle "+(n<results.length?(results[n]?"lit":"out"):n===i?"now":"wait")); c.style.animationDelay=-(n*.37%3)+"s"; c.style.height=(28+n*5%13)+"px"; return c; });
@@ -1500,7 +1500,7 @@ function finish(){
     burst(); setTimeout(burst,450); if(top||crossing) for(let k=2;k<9;k++) setTimeout(burst,k*450);
   } else {
     $("scene").innerHTML=outScene; $("result").textContent=t("So close to the stairs");
-    $("verdict").textContent=t(floor<TOP?"{0} of 20 right. You are still on floor {1}. The next door opens for all 20, and you will get a fresh mix of questions.":"{0} of 10 right. You are still on floor {1}. You can miss one, but not two. The next try brings a fresh mix.",right,floor+1);
+    $("verdict").textContent=t(floor<TOP?"{0} of 20 right. You are still on floor {1}. The next door opens for all 20, and you will get a fresh mix of questions.":"{0} of 10 right. You are still on floor {1}. The next door opens for all 10, and you will get a fresh mix of questions.",right,floor+1);
     $("go").textContent=t("Try this floor again"); $("go").onclick=()=>begin(floor);
   }
   $("result").focus({preventScroll:true});

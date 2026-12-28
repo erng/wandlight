@@ -6,7 +6,7 @@ A Harry Potter trivia climb. Two towers and twenty floors. In the first tower, e
 
 ## The second tower
 
-Lighting all ten floors opens a second tower, floors 11 to 20, where every floor is a different game: true or false, emoji riddles, odd one out, who am I, spell duel, what came first, muddled letters, the potion lab, a lightning round and a final duel. Each floor draws 10 of its 30 questions, and one spare candle forgives a single mistake. Its questions are in `const GAMES` in `index.html`, and in `games` in `thai.js`.
+Lighting all ten floors opens a second tower, floors 11 to 20, where every floor is a different game: true or false, emoji riddles, odd one out, who am I, spell duel, what came first, muddled letters, the potion lab, a lightning round and a final duel. Each floor draws 10 of its 30 questions, and one wrong answer restarts that floor, as in the first tower. Its questions are in `const GAMES` in `index.html`, and in `games` in `thai.js`.
 
 ## How it works (first tower)
 
