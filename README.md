@@ -28,10 +28,10 @@ To remove a player, delete their row from `wandlight_players` in the Table Edito
 The questions are in `index.html`. Search for `const FLOORS`. Each question is one line:
 
 ```
-["Question?", "Correct answer", "Wrong", "Wrong", "Wrong", "Note shown afterwards"],
+["Question?", "Correct answer", "Wrong", "Wrong", "Wrong", "Note shown afterwards", "3.8"],
 ```
 
-The game shuffles the answers. Each floor can hold any number of questions from 20 up. Keep the commas and quotation marks as they are.
+The last part says where to find the answer: "3.8" means book 3, chapter 8. The Thai version uses the same one. The game shuffles the answers. Each floor can hold any number of questions from 20 up. Keep the commas and quotation marks as they are.
 
 ## Thai
 
