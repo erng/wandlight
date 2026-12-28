@@ -147,7 +147,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
   </section>
   <section id="start" hidden>
     <h1 tabindex="-1">Wandlight</h1>
-    <p style="margin-top:12px">Every floor asks 20 questions. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.</p>
+    <p style="margin-top:12px">Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.</p>
     <button class="primary" id="climb"></button>
     <label class="timer"><input type="checkbox" id="timed"> Harder: 20 seconds per question</label>
     <div class="links"><button id="seeboard">Leaderboard</button><button id="switch">Change player</button></div>
@@ -162,7 +162,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
     <p class="note" id="note" role="status"></p>
     <button class="primary" id="next" hidden></button>
     <button class="plain" id="practise" hidden>Keep going for practice</button>
-    <button class="plain" id="quit">Back to the tower</button>
+    <button class="plain" id="quit" hidden>Back to the tower</button>
   </section>
   <section id="end" hidden>
     <div id="scene" aria-hidden="true"></div>
@@ -181,7 +181,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
 <script>
 /* TO EDIT A QUESTION, change its line. Format:
    [question, correct answer, wrong, wrong, wrong, note shown afterwards]
-   The game shuffles the questions and the answers for you. */
+   Each climb picks 20 questions at random from the floor, and shuffles the answers. */
 const FLOORS = [
 {name:"The Front Door", q:[
 ["Which platform does the Hogwarts Express leave from?","Nine and Three-Quarters","Seven and a Half","Ten and a Quarter","Eight and Two-Thirds","You reach it through a barrier at King's Cross."],
@@ -203,7 +203,37 @@ const FLOORS = [
 ["Which animal stands for Gryffindor?","A lion","A badger","A snake","An eagle","The house colours are scarlet and gold."],
 ["Which sweets does Bertie Bott make?","Every Flavour Beans","Chocolate Frogs","Cauldron Cakes","Fizzing Whizbees","Every flavour really does mean every flavour."],
 ["What kind of creature is Dobby?","A house-elf","A goblin","A pixie","A gnome","He first visits Harry at Privet Drive."],
-["Who is Harry's main rival at school?","Draco Malfoy","Cedric Diggory","Seamus Finnigan","Oliver Wood","He is in Slytherin."]]},
+["Who is Harry's main rival at school?","Draco Malfoy","Cedric Diggory","Seamus Finnigan","Oliver Wood","He is in Slytherin."],
+["What colour are Harry's eyes?","Green","Blue","Brown","Grey","He has his mother's eyes."],
+["What does Harry wear to help him see?","Round glasses","A monocle","Square goggles","Contact lenses","They are often held together with tape."],
+["What is Hermione's surname?","Granger","Grainger-Smith","Goldstein","Greengrass","She is the first in her family to be magical."],
+["Who is the deputy headmistress of Hogwarts?","Professor McGonagall","Professor Sprout","Professor Trelawney","Madam Hooch","She is strict, but very fair."],
+["What do witches and wizards ride to fly?","Broomsticks","Carpets","Wands","Umbrellas","Flying carpets are banned in Britain."],
+["What colour is Ron's hair?","Red","Black","Blond","Brown","All the Weasleys share it."],
+["How many houses are there at Hogwarts?","Four","Three","Five","Six","Gryffindor, Hufflepuff, Ravenclaw and Slytherin."],
+["What do students need to cast spells?","A wand","A crystal ball","A cauldron","A cloak","The wand chooses the wizard."],
+["What is the name of the train to Hogwarts?","The Hogwarts Express","The Hogsmeade Flyer","The Scottish Star","The Midnight Special","It leaves at eleven o'clock on the first of September."],
+["What was the first name of Harry's father?","James","Arthur","Remus","Vernon","Everyone says Harry looks just like him."],
+["What was the first name of Harry's mother?","Lily","Rose","Molly","Petunia","Her love protects him."],
+["What is the name of Harry's uncle?","Vernon","Bernard","Cuthbert","Arthur","He is a large man with a large moustache."],
+["On which street do the Dursleys live?","Privet Drive","Diagon Alley","Magnolia Crescent","Spinner's End","They live at number four."],
+["Who is Ron's younger sister?","Ginny","Luna","Lavender","Fleur","She starts school a year after him."],
+["What are the names of the Weasley twins?","Fred and George","Bill and Charlie","Percy and Ron","Seamus and Dean","Even their mother mixes them up."],
+["Which house is Hermione in?","Gryffindor","Ravenclaw","Hufflepuff","Slytherin","The Sorting Hat did think about Ravenclaw."],
+["How old does Harry turn on the day he meets Hagrid?","Eleven","Ten","Twelve","Thirteen","That is the age when Hogwarts letters arrive."],
+["Which birds deliver the wizarding post?","Owls","Ravens","Pigeons","Eagles","They usually arrive at breakfast."],
+["Where does Hagrid live?","A hut in the school grounds","A room in the dungeons","A flat in Hogsmeade","The top of a tower","It is right beside the forest."],
+["What do most people call Voldemort instead of his name?","You-Know-Who","The Dark One","Old Snake Face","The Nameless King","Dumbledore thinks it is better to use the name."],
+["Which forest is next to Hogwarts?","The Forbidden Forest","Sherwood Forest","The Forest of Dean","The Whispering Wood","Students are not allowed in."],
+["What kind of owl is Hedwig?","A snowy owl","A barn owl","A tawny owl","An eagle owl","That makes her rather easy to spot."],
+["Which of Harry's friends reads the most?","Hermione","Ron","Neville","Seamus","When in doubt, she goes to the library."],
+["In which month is Harry's birthday?","July","October","December","March","It is on the thirty-first."],
+["What is Hagrid's job when Harry starts school?","Gamekeeper","Caretaker","Librarian","Cook","He is also Keeper of Keys and Grounds."],
+["Which animal does Harry talk to at the zoo?","A snake","A lion","A gorilla","A parrot","It politely thanks him on the way out."],
+["What kind of building is Hogwarts?","A castle","A lighthouse","A cathedral","A mansion","Its staircases like to move."],
+["Where do Hogwarts students eat their meals?","The Great Hall","The common room","The dungeons","The library","The ceiling is enchanted to look like the sky."],
+["Which board game with moving pieces is Ron very good at?","Wizard chess","Gobstones","Snakes and ladders","Draughts","The pieces give advice, and hit each other."],
+["What is Neville's surname?","Longbottom","Thomas","Finnigan","Macmillan","He is in the same dormitory as Harry."]]},
 {name:"The Kitchen", q:[
 ["Which Quidditch position does Harry play?","Seeker","Chaser","Beater","Keeper","He makes the team in his first year."],
 ["What does Hagrid call his three-headed dog?","Fluffy","Fang","Norbert","Buckbeak","Music sends him straight to sleep."],
@@ -224,7 +254,37 @@ const FLOORS = [
 ["Which ball must be caught to end a Quidditch match?","The Golden Snitch","The Quaffle","A Bludger","The Golden Egg","It is tiny, winged and very fast."],
 ["Which animal stands for Slytherin?","A snake","A dragon","A raven","A wolf","Salazar Slytherin could talk to them."],
 ["In the books, which bird stands for Ravenclaw?","An eagle","A raven","An owl","A falcon","The house colours are blue and bronze."],
-["Where does Harry buy his first wand?","Ollivanders","Borgin and Burkes","Zonko's","Madam Malkin's","Mr Ollivander remembers every wand he has sold."]]},
+["Where does Harry buy his first wand?","Ollivanders","Borgin and Burkes","Zonko's","Madam Malkin's","Mr Ollivander remembers every wand he has sold."],
+["Which wizarding coin is worth the most?","A Galleon","A Sickle","A Knut","A Bezant","There are seventeen Sickles in one."],
+["What colour is the Hogwarts Express engine?","Scarlet","Black","Green","Gold","It is a steam engine."],
+["Who is head of Gryffindor house?","Professor McGonagall","Professor Flitwick","Professor Sprout","Professor Snape","She takes Quidditch very seriously."],
+["Who is head of Slytherin house in Harry's first year?","Professor Snape","Professor Quirrell","Professor Flitwick","Professor McGonagall","He is not known for being fair to other houses."],
+["Which subject does Professor McGonagall teach?","Transfiguration","Charms","Astronomy","Potions","She turns her desk into a pig and back."],
+["Which animal can Professor McGonagall turn into?","A cat","An owl","A fox","A mouse","The markings around its eyes match her glasses."],
+["What are the Slytherin house colours?","Green and silver","Red and gold","Blue and bronze","Yellow and black","Their common room is under the lake."],
+["What are the Hufflepuff house colours?","Yellow and black","Green and silver","Red and gold","Blue and bronze","Their common room is near the kitchens."],
+["Which Quidditch players score goals?","Chasers","Beaters","Seekers","Keepers","They throw the Quaffle through the hoops."],
+["How many goal hoops are at each end of a Quidditch pitch?","Three","One","Two","Four","The Keeper guards all of them."],
+["What do Beaters hit with their bats?","Bludgers","Quaffles","Snitches","Gobstones","There are two of them in every game."],
+["Who gives Harry's class its first flying lesson?","Madam Hooch","Madam Pomfrey","Oliver Wood","Professor Flitwick","It ends early, thanks to Neville's broom."],
+["What is the Weasley family's house called?","The Burrow","The Warren","The Hollow","Shell Cottage","It looks as if magic is holding it up."],
+["What is the first name of Ron's father?","Arthur","Amos","Albert","Angus","He is fascinated by plugs."],
+["What is the first name of Ron's mother?","Molly","Minerva","Muriel","Marge","She treats Harry as one of her own."],
+["Where does Ron's father work?","The Ministry of Magic","Gringotts","Hogwarts","The Daily Prophet","His office is very small."],
+["What is the main wizarding newspaper?","The Daily Prophet","The Evening Owl","The Wizard Times","The Morning Broom","The photographs in it move."],
+["Who guards the entrance to Gryffindor Tower?","The Fat Lady","The Grey Lady","Sir Nicholas","A stone gargoyle","She wants the password first."],
+["Which pub leads into Diagon Alley?","The Leaky Cauldron","The Hog's Head","The Three Broomsticks","The Green Dragon","Muggles do not seem to notice it."],
+["Which Hogsmeade shop sells sweets?","Honeydukes","Zonko's","Scrivenshaft's","Gladrags","There is a secret passage into its cellar."],
+["Which warm drink do students love in Hogsmeade?","Butterbeer","Firewhisky","Pumpkin fizz","Gillywater","It warms you right through."],
+["Which sweets come with collectable cards of famous wizards?","Chocolate Frogs","Pumpkin Pasties","Fizzing Whizbees","Pepper Imps","Ron has about five hundred of the cards."],
+["What hatches in Hagrid's hut during Harry's first year?","A dragon","A phoenix","A hippogriff","A giant spider","Not a wise pet for a wooden house."],
+["Which magical stone is hidden at Hogwarts in the first book?","The Philosopher's Stone","The Moonstone","The Bloodstone","The Seeing Stone","It can turn metal into gold."],
+["Who made the Philosopher's Stone?","Nicolas Flamel","Albus Dumbledore","Merlin","Godric Gryffindor","He is more than six hundred years old."],
+["What gets into Hogwarts on Harry's first Halloween?","A troll","A werewolf","A vampire","A giant","Defeating it makes Hermione their friend."],
+["What does Hagrid's magic give Dudley?","A pig's tail","Donkey's ears","A duck's beak","Green hair","He was aiming to turn him into a whole pig."],
+["What does Mrs Weasley knit as Christmas presents?","Jumpers","Socks","Hats","Blankets","Ron's is always maroon."],
+["Which wizard prison was Sirius Black sent to?","Azkaban","Alcatraz","Durmstrang","Newgate","It stands on an island in the sea."],
+["What is the name of the Hogwarts poltergeist?","Peeves","Binns","Myrtle","Boggart","He lives to cause trouble."]]},
 {name:"The Owl Loft", q:[
 ["Which spell disarms an opponent?","Expelliarmus","Stupefy","Protego","Accio","It becomes Harry's signature spell."],
 ["Which spell summons an object?","Accio","Lumos","Riddikulus","Obliviate","Harry uses it to fetch his broom in the first task."],
@@ -245,7 +305,37 @@ const FLOORS = [
 ["What does the flying car crash into at Hogwarts?","The Whomping Willow","The Astronomy Tower","Hagrid's hut","The black lake","The tree hits back."],
 ["Who teaches Defence Against the Dark Arts in Harry's second year?","Gilderoy Lockhart","Quirinus Quirrell","Remus Lupin","Dolores Umbridge","His one real talent is Memory Charms."],
 ["Which potion lets you take on another person's appearance?","Polyjuice Potion","Veritaserum","Amortentia","Skele-Gro","It lasts for an hour."],
-["Whose diary does Ginny write in?","Tom Riddle's","Harry's","Lily Potter's","Moaning Myrtle's","The diary writes back."]]},
+["Whose diary does Ginny write in?","Tom Riddle's","Harry's","Lily Potter's","Moaning Myrtle's","The diary writes back."],
+["Which spell mends broken things?","Reparo","Reducto","Diffindo","Engorgio","Handy if you wear glasses."],
+["Which spell stuns an opponent?","Stupefy","Expelliarmus","Lumos","Scourgify","It shoots out a jet of red light."],
+["Which spell creates a magical shield?","Protego","Incendio","Accio","Impervius","Harry teaches it to his friends."],
+["Which words call up a Patronus?","Expecto Patronum","Finite Incantatem","Petrificus Totalus","Prior Incantato","You need a very happy memory."],
+["Which spell defeats a boggart?","Riddikulus","Rictusempra","Relashio","Rennervate","The trick is to make it funny."],
+["Which spell erases memories?","Obliviate","Evanesco","Confundo","Legilimens","It backfires badly on Lockhart."],
+["On whom does Hermione use the Full Body-Bind Curse in first year?","Neville","Ron","Draco","Percy","He was bravely trying to stop his friends."],
+["Which creature turns into whatever you fear most?","A boggart","A ghoul","A kelpie","An imp","It likes dark, closed spaces."],
+["What do wizards use to travel between fireplaces?","Floo powder","Pixie dust","Powdered bezoar","Bat ash","Say your destination clearly."],
+["What do you call an object that carries you away when you touch it?","A Portkey","A Pensieve","A Remembrall","A Howler","It can look like any old rubbish."],
+["What is a wizard who can turn into an animal at will?","An Animagus","A Metamorphmagus","A werewolf","A Squib","They must register with the Ministry."],
+["What is a person who can speak to snakes?","A Parselmouth","A Seer","An Occlumens","A Legilimens","Harry has no idea that it is unusual."],
+["Which magical item shows where everyone in Hogwarts is?","The Marauder's Map","The Sneakoscope","The Mirror of Erised","The Weasley clock","It never lies."],
+["Who gives Harry the Marauder's Map?","Fred and George","Lupin and Sirius","Ron and Hermione","Hagrid","They found it in Filch's office."],
+["Which ghost haunts a girls' bathroom?","Moaning Myrtle","The Grey Lady","The Wailing Widow","Peeves","She died there many years ago."],
+["What kind of creature is Aragog?","A giant spider","A giant snake","A dragon","A centaur","Hagrid raised him from an egg."],
+["What happens to the students attacked in Harry's second year?","They are Petrified","They turn into statues of gold","They vanish","They fall asleep for a week","None of them looked straight at the monster."],
+["Which plant is used to cure Petrified people?","Mandrake","Gillyweed","Devil's Snare","Wolfsbane","Wear earmuffs when you repot it."],
+["Who is taken into the Chamber of Secrets?","Ginny","Hermione","Luna","Lavender","Harry and Ron go after her."],
+["What is Remus Lupin's secret?","He is a werewolf","He is a vampire","He is a Squib","He is an Animagus","He is ill once a month."],
+["Which subject does Remus Lupin teach?","Defence Against the Dark Arts","Potions","Muggle Studies","Transfiguration","Many students say he is the best they have had."],
+["Where does the tunnel under the Whomping Willow lead?","The Shrieking Shack","Honeydukes","Hagrid's hut","The Hog's Head","It is said to be very haunted."],
+["What chooses the champions for the Triwizard Tournament?","The Goblet of Fire","The Sorting Hat","The headmasters","The Golden Egg","It burns with blue flames."],
+["Which of Harry's relatives does he blow up like a balloon?","Aunt Marge","Aunt Petunia","Uncle Vernon","Dudley","She floats up to the ceiling."],
+["Which vehicle picks up stranded witches and wizards?","The Knight Bus","The Hogwarts Express","The Night Tram","The Floo Taxi","Just stick out your wand arm."],
+["What is Colin Creevey nearly always carrying?","A camera","A frog","A trumpet","A notebook","He is one of Harry's biggest fans."],
+["What does the Dementor's Kiss take from its victim?","Their soul","Their voice","Their sight","Their magic","It is considered worse than death."],
+["Which teacher helps Lockhart run the Duelling Club?","Professor Snape","Professor Flitwick","Professor McGonagall","Professor Sprout","He knocks Lockhart off his feet."],
+["Which family does Dobby work for when Harry meets him?","The Malfoys","The Crouches","The Blacks","The Notts","They treat him terribly."],
+["What does Fawkes bring Harry in the Chamber of Secrets?","The Sorting Hat","His broomstick","The Invisibility Cloak","Dumbledore's wand","There is a sword inside it."]]},
 {name:"The Glasshouse", q:[
 ["On the Marauder's Map, who is Moony?","Remus Lupin","Sirius Black","James Potter","Peter Pettigrew","The nickname hints that he is a werewolf."],
 ["What is at the core of Harry's wand?","A phoenix feather","A unicorn hair","A dragon heartstring","A thestral tail hair","The feather came from Fawkes."],
@@ -266,7 +356,37 @@ const FLOORS = [
 ["What lets Hermione attend several classes at once?","A Time-Turner","A Portkey","Polyjuice Potion","A Vanishing Cabinet","Professor McGonagall arranged it for her."],
 ["Which colour does Professor Umbridge love to wear?","Pink","Purple","Green","Yellow","Her office is full of kitten plates."],
 ["What do students call their secret defence group?","Dumbledore's Army","The Order of the Phoenix","The Slug Club","The Inquisitorial Squad","Harry is its teacher."],
-["Which creatures does Hermione's group S.P.E.W. support?","House-elves","Goblins","Centaurs","Werewolves","She knits a great many hats for them."]]},
+["Which creatures does Hermione's group S.P.E.W. support?","House-elves","Goblins","Centaurs","Werewolves","She knits a great many hats for them."],
+["Which Unforgivable Curse causes terrible pain?","The Cruciatus Curse","The Imperius Curse","The Killing Curse","The Conjunctivitis Curse","Using it earns a life sentence in Azkaban."],
+["What are the words of the Killing Curse?","Avada Kedavra","Morsmordre","Sectumsempra","Crucio Maxima","Harry is the only known person to survive it."],
+["How many schools usually compete in the Triwizard Tournament?","Three","Two","Four","Five","That is where the name comes from."],
+["How many tasks are there in the Triwizard Tournament?","Three","Four","Five","Seven","Dragons, a lake and a maze."],
+["Where must you be to understand the golden egg's message?","Underwater","In the dark","Near a fire","On a broomstick","Anywhere else, it just wails."],
+["Who casts the curse that kills Cedric?","Peter Pettigrew","Voldemort","Barty Crouch Junior","Lucius Malfoy","He was following an order."],
+["How much gold does the Triwizard champion win?","One thousand Galleons","One hundred Galleons","Five hundred Galleons","Ten thousand Galleons","Harry does not want to keep it."],
+["What is Professor Moody's nickname?","Mad-Eye","Iron-Leg","Old Scowler","Hawk-Nose","His magical one can see through walls."],
+["Where is the real Moody kept prisoner?","Inside a trunk","In the dungeons","In a wardrobe","In the Shrieking Shack","He is there for most of the school year."],
+["Who secretly puts Harry's name in the Goblet of Fire?","Barty Crouch Junior","Igor Karkaroff","Ludo Bagman","Draco Malfoy","He confused it into choosing a fourth champion."],
+["Who gives Harry his first kiss?","Cho Chang","Ginny Weasley","Parvati Patil","Hermione Granger","There is mistletoe, and a lot of crying."],
+["Which job does Umbridge create for herself at Hogwarts?","High Inquisitor","Grand Examiner","Supreme Warden","Chief Prefect","She starts by inspecting the other teachers."],
+["What does Harry's blood replace during Umbridge's detentions?","Ink","Polish","Potion","Tea","The quill cuts the words into his hand."],
+["What can Tonks do because she is a Metamorphmagus?","Change how she looks","Turn into an animal","Read minds","See the future","Her hair is often bright pink."],
+["What is the name of Hagrid's giant half-brother?","Grawp","Golgomath","Karkus","Gurg","He is small for a giant."],
+["What was Hagrid's mother?","A giantess","A Veela","A witch","A troll","Her name was Fridwulfa."],
+["Who is headmistress of Beauxbatons?","Madame Maxime","Madame Delacour","Madam Marchbanks","Madam Bones","Hagrid is rather taken with her."],
+["Who is headmaster of Durmstrang?","Igor Karkaroff","Antonin Dolohov","Viktor Krum","Gellert Grindelwald","He used to be a Death Eater."],
+["Which subject is Neville best at?","Herbology","Potions","Charms","Divination","Professor Sprout thinks highly of him."],
+["What does Veritaserum make people do?","Tell the truth","Fall asleep","Forget everything","Laugh","It is as clear as water."],
+["Which centaur teaches Divination?","Firenze","Bane","Ronan","Magorian","His classroom looks like a forest."],
+["Who gives Harry his Occlumency lessons?","Professor Snape","Dumbledore","Remus Lupin","Sirius Black","They do not go well."],
+["What is used to look back at memories?","A Pensieve","A Foe-Glass","A crystal ball","A Spellotape player","You can step right inside one."],
+["What do Luna's earrings look like?","Radishes","Turnips","Tiny teapots","Corks","She also has a necklace of Butterbeer corks."],
+["Which house is Luna in?","Ravenclaw","Hufflepuff","Gryffindor","Slytherin","Her housemates like to hide her things."],
+["Who founded the Order of the Phoenix?","Dumbledore","Alastor Moody","James Potter","Kingsley Shacklebolt","It first met during Voldemort's rise."],
+["What are Voldemort's followers called?","Death Eaters","Dark Riders","Snatchers","Night Wizards","They wear hoods and masks."],
+["Where do Voldemort's followers have the Dark Mark?","On the left forearm","On the right palm","On the neck","On the shoulder","It burns when he calls them."],
+["Which exams do students take in their fifth year?","O.W.L.s","N.E.W.T.s","B.A.T.s","T.O.A.D.s","The name stands for Ordinary Wizarding Levels."],
+["What is the name of the Black family's house-elf?","Kreacher","Hokey","Winky","Dobby","He mutters insults under his breath."]]},
 {name:"The Wand Room", q:[
 ["Who gives Fred and George the money for their joke shop?","Harry","Sirius","Ludo Bagman","Bill","He hands over his Triwizard winnings."],
 ["What animal can Rita Skeeter turn into?","A beetle","A magpie","A rat","A moth","Hermione catches her in a jar."],
@@ -287,7 +407,37 @@ const FLOORS = [
 ["Who must Harry rescue from the lake?","Ron","Hermione","Dobby","Sirius","He brings back Fleur's little sister too."],
 ["Which family does Winky the house-elf serve?","The Crouches","The Malfoys","The Blacks","The Longbottoms","She is later dismissed."],
 ["Who is the ghost of Slytherin house?","The Bloody Baron","The Fat Friar","The Grey Lady","Nearly Headless Nick","He is the only one Peeves is afraid of."],
-["What is the name of Professor Slughorn's group of favourites?","The Slug Club","The Prefects' Circle","The Gobstones Club","The Duelling Club","He likes collecting well-connected students."]]},
+["What is the name of Professor Slughorn's group of favourites?","The Slug Club","The Prefects' Circle","The Gobstones Club","The Duelling Club","He likes collecting well-connected students."],
+["What is the name of Fleur's little sister?","Gabrielle","Apolline","Giselle","Colette","Harry pulls her out of the lake."],
+["Which house is Padma Patil in?","Ravenclaw","Gryffindor","Hufflepuff","Slytherin","Her twin sister is in Gryffindor."],
+["Who was Snape's best friend as a child?","Lily Evans","Petunia Evans","Lucius Malfoy","Regulus Black","They grew up near each other."],
+["Which of the twins' sweets turns you into a bird?","Canary Creams","Puking Pastilles","Fever Fudge","Fainting Fancies","Neville tries one by accident."],
+["What do the twins call their sweets for getting out of class?","Skiving Snackboxes","Truant Treats","Sick-Day Sweets","Lesson Leavers","Nosebleed Nougat is one of them."],
+["What kind of potion is Amortentia?","A love potion","A sleeping potion","A poison","A healing potion","It smells different to each person."],
+["Which creature does Luna hope to find?","The Crumple-Horned Snorkack","The Blibbering Baskerville","The Greater Spotted Gulper","The Three-Toed Umgubular","Hermione is certain that it does not exist."],
+["Who teaches Defence Against the Dark Arts in Harry's sixth year?","Severus Snape","Horace Slughorn","Dolores Umbridge","Alastor Moody","He had wanted the job for years."],
+["Which subject does Professor Slughorn teach?","Potions","Herbology","Charms","Alchemy","Dumbledore talks him out of retirement."],
+["What is Bill Weasley's job at Gringotts?","Curse-breaker","Vault guard","Coin counter","Dragon keeper","He started out in Egypt."],
+["Who is Percy's girlfriend at Hogwarts?","Penelope Clearwater","Audrey Bennett","Alicia Spinnet","Hannah Abbott","Ginny catches them kissing."],
+["Who is Percy's first boss at the Ministry?","Barty Crouch","Ludo Bagman","Amos Diggory","Cornelius Fudge","He keeps calling Percy by the wrong name."],
+["Where is Snape's house?","Spinner's End","Privet Drive","Grimmauld Place","Budleigh Babberton","It is in a poor Muggle mill town."],
+["Which two boys follow Draco around?","Crabbe and Goyle","Nott and Zabini","Flint and Pucey","Bole and Derrick","Harry and Ron once disguise themselves as them."],
+["What is the first name of Draco's mother?","Narcissa","Bellatrix","Andromeda","Walburga","She would do anything for her son."],
+["Who commentates on Quidditch in Harry's early years?","Lee Jordan","Dean Thomas","Percy Weasley","Colin Creevey","Professor McGonagall keeps telling him off."],
+["Who is Slytherin's Quidditch captain in Harry's first year?","Marcus Flint","Adrian Pucey","Miles Bletchley","Terence Higgs","He looks as if he has some troll blood."],
+["Whom does Hermione slap in her third year?","Draco Malfoy","Ron","Cormac McLaggen","Pansy Parkinson","He had been laughing about Hagrid."],
+["Which dangerous creatures does Hagrid breed for his fourth-year class?","Blast-Ended Skrewts","Flobberworms","Cornish pixies","Fire crabs","Nobody can find out what they eat."],
+["What do Nifflers love?","Shiny things","Warm milk","Loud music","Old books","Never keep one inside the house."],
+["Who is with Harry when Dementors attack in Little Whinging?","Dudley","Aunt Petunia","Uncle Vernon","Piers","Harry saves them both with a Patronus."],
+["Who are Bulgaria's mascots at the Quidditch World Cup?","Veela","Leprechauns","Giants","Sphinxes","Harry nearly jumps out of the box."],
+["Who are Ireland's mascots at the Quidditch World Cup?","Leprechauns","Veela","Pixies","Banshees","The gold they throw vanishes later."],
+["Where are Neville's parents cared for?","St Mungo's","The Hogwarts hospital wing","The Longbottom house","Shell Cottage","They no longer recognise him."],
+["Who raised Neville?","His grandmother","His uncle","His godfather","His sister","She wears a hat with a stuffed vulture."],
+["What is Hermione's favourite subject?","Arithmancy","Divination","Herbology","Muggle Studies","Harry and Ron find her textbooks terrifying."],
+["Which new name is Buckbeak given to keep him safe?","Witherwings","Stormfeather","Greybeak","Nightwing","He goes back to living with Hagrid."],
+["Which Gryffindor boy is made a prefect in Harry's year?","Ron","Harry","Neville","Dean","Everyone is surprised, including him."],
+["Which creature asks Harry a riddle in the maze?","A sphinx","A troll","A centaur","A ghost","The answer is a spider."],
+["What destroys Harry's Nimbus Two Thousand?","The Whomping Willow","A Bludger","A Dementor","Draco's broom","It blew away when he fell in a match."]]},
 {name:"The Potion Store", q:[
 ["How many parts did Voldemort want his soul to be in?","Seven","Three","Six","Thirteen","He believed it was the most powerful magical number."],
 ["Who kills Nagini?","Neville","Harry","Ron","Hermione","He uses the sword of Gryffindor."],
@@ -308,7 +458,37 @@ const FLOORS = [
 ["What form does Hermione's Patronus take?","An otter","A cat","A hare","A swan","She first manages it with Harry's group."],
 ["What form does Ron's Patronus take?","A Jack Russell terrier","A weasel","A lion","A horse","It suits his loyal streak."],
 ["What is Tonks's first name?","Nymphadora","Andromeda","Hestia","Emmeline","She would rather you did not use it."],
-["Whom does Bill Weasley marry?","Fleur Delacour","Gabrielle Delacour","Penelope Clearwater","Angelina Johnson","Death Eaters interrupt the wedding party."]]},
+["Whom does Bill Weasley marry?","Fleur Delacour","Gabrielle Delacour","Penelope Clearwater","Angelina Johnson","Death Eaters interrupt the wedding party."],
+["Which of Voldemort's Horcruxes is destroyed first?","The diary","The ring","The locket","The cup","Harry did it without knowing what it was."],
+["What does a Horcrux contain?","A piece of a soul","A stolen memory","A drop of blood","A captured ghost","Making one requires a murder."],
+["Which object injures Dumbledore's hand?","The Gaunt family ring","Slytherin's locket","Hufflepuff's cup","A cursed necklace","He could not resist putting it on."],
+["Where is Dumbledore buried?","Beside the lake at Hogwarts","In Godric's Hollow","In Hogsmeade","At Grimmauld Place","His tomb is made of white marble."],
+["Whom does Tonks marry?","Remus Lupin","Kingsley Shacklebolt","Charlie Weasley","Sirius Black","He worries that he is too old, and too poor."],
+["Which Weasley loses an ear?","George","Fred","Bill","Ron","He makes a joke about it almost at once."],
+["Which spell costs one of the twins his ear?","Sectumsempra","Diffindo","Reducto","Confringo","Snape had been aiming at a Death Eater."],
+["Whom does Harry badly injure with Sectumsempra?","Draco Malfoy","Vincent Crabbe","Gregory Goyle","Blaise Zabini","He did not know what the spell would do."],
+["When does Hedwig die?","As Harry leaves Privet Drive for the last time","During the Battle of Hogwarts","At the Ministry of Magic","At Bill and Fleur's wedding","She was in her cage beside him."],
+["How are the seven Potters made to look alike?","With Polyjuice Potion","With masks","With Transfiguration","With a Confundus Charm","Six of Harry's friends take his place."],
+["Which Weasley dies in the Battle of Hogwarts?","Fred","George","Percy","Charlie","He was laughing at one of Percy's jokes."],
+["Who kills Bellatrix Lestrange?","Molly Weasley","Neville Longbottom","Hermione Granger","Harry Potter","She had just tried to curse Ginny."],
+["Who becomes headmaster after the Ministry falls?","Severus Snape","Amycus Carrow","Horace Slughorn","Lucius Malfoy","The portraits in his office help him."],
+["What form does Snape's Patronus take?","A doe","A bat","A raven","A snake","It is the same as Lily's."],
+["Which werewolf attacks Bill?","Fenrir Greyback","Remus Lupin","Scabior","Corban Yaxley","Bill develops a taste for very rare steak."],
+["Which symbol does Luna's father wear at the wedding?","The sign of the Deathly Hallows","The Dark Mark","A phoenix","The Ravenclaw eagle","Viktor Krum is furious when he sees it."],
+["Where is Dobby buried?","At Shell Cottage","At Hogwarts","At Malfoy Manor","At the Burrow","His grave looks out to sea."],
+["Who lives at Shell Cottage?","Bill and Fleur","Lupin and Tonks","Arthur and Molly","Fred and George","It stands on a cliff by the sea."],
+["Which goblin helps Harry break into Gringotts?","Griphook","Ragnok","Bogrod","Gornuk","He wants a sword in return."],
+["How do Harry, Ron and Hermione escape from Gringotts?","On a dragon","On broomsticks","In a mine cart","By Portkey","It had been guarding the deepest vaults."],
+["Where does Hermione send her parents to keep them safe?","Australia","Canada","France","New Zealand","She changes their memories first."],
+["Who walks out on the Horcrux hunt, then comes back?","Ron","Hermione","Harry","Kreacher","He tries to return almost straight away."],
+["Where does Harry find the sword of Gryffindor in the forest?","In a frozen pool","Inside a hollow tree","Under a rock","In a cave","The locket nearly drowns him."],
+["Where do the Snatchers take Harry and his friends?","Malfoy Manor","Azkaban","The Ministry","Hogwarts","Hermione makes his face swell up first."],
+["Which name becomes Taboo in the last book?","Voldemort","Dumbledore","Harry Potter","Tom Riddle","Saying it lets the Snatchers find you."],
+["Whom does Harry start going out with in his sixth year?","Ginny","Cho","Luna","Romilda Vane","It begins right after a Quidditch match."],
+["Who is Ron's girlfriend for much of his sixth year?","Lavender Brown","Parvati Patil","Hannah Abbott","Katie Bell","She has an unfortunate nickname for him."],
+["From whom does Harry need a memory about Horcruxes?","Horace Slughorn","Severus Snape","Hagrid","Bob Ogden","A little liquid luck helps."],
+["What rises from the lake in Voldemort's cave?","Inferi","Merpeople","Grindylows","Dementors","They are afraid of fire."],
+["What is the name of the secret radio programme?","Potterwatch","Phoenix FM","The Lightning Hour","Radio Dumbledore","Lee Jordan is one of the voices on it."]]},
 {name:"The Map Room", q:[
 ["Who destroys Hufflepuff's cup?","Hermione","Ron","Neville","Harry","She uses a basilisk fang."],
 ["What wood is Voldemort's wand made from?","Yew","Holly","Elder","Hawthorn","Its feather came from the same phoenix as Harry's."],
@@ -329,7 +509,37 @@ const FLOORS = [
 ["What is the name of Harry's younger son?","Albus Severus","James Sirius","Remus Arthur","Rubeus Neville","He is named after two headmasters."],
 ["What is the name of Harry's elder son?","James Sirius","Albus Severus","Hugo Ronald","Scorpius Regulus","He spends the epilogue teasing his brother."],
 ["What is the name of Harry's godson?","Teddy Lupin","Hugo Weasley","Scorpius Malfoy","Frank Longbottom","His hair changes colour, like his mother's."],
-["Which broom does Ron get for becoming a prefect?","Cleansweep Eleven","Nimbus Two Thousand and One","Comet Two Sixty","Shooting Star","He joins the Quidditch team soon after."]]},
+["Which broom does Ron get for becoming a prefect?","Cleansweep Eleven","Nimbus Two Thousand and One","Comet Two Sixty","Shooting Star","He joins the Quidditch team soon after."],
+["What is the name of Harry's daughter?","Lily Luna","Ginny Molly","Rose Hermione","Minerva Lily","She cannot wait to go to Hogwarts."],
+["What is the name of Ron and Hermione's daughter?","Rose","Lily","Molly","Victoire","Ron tells her to beat Scorpius in every test."],
+["What is the name of Draco's son?","Scorpius","Lucius","Cygnus","Abraxas","He looks a great deal like his father."],
+["What does Neville teach in the epilogue?","Herbology","Potions","Defence Against the Dark Arts","Charms","Harry's children know him as a family friend."],
+["How many years later is the epilogue set?","Nineteen","Ten","Fifteen","Twenty-one","All is well."],
+["Which pub does Madam Rosmerta run?","The Three Broomsticks","The Hog's Head","The Leaky Cauldron","The Hanged Man","Ron has always been fond of her."],
+["Which insects are stewed for twenty-one days for Polyjuice Potion?","Lacewing flies","Dragonflies","Doxies","Bluebottles","It is why the potion takes so long."],
+["What goes wrong when Hermione drinks Polyjuice Potion?","She used a cat's hair","She drank too much","It had gone off","She stirred it backwards","She spends weeks in the hospital wing."],
+["Where does Hermione secretly brew Polyjuice Potion?","Moaning Myrtle's bathroom","The Room of Requirement","The Shrieking Shack","An empty dungeon","Nobody else ever wants to go in."],
+["Who is Dudley's best friend?","Piers Polkiss","Mark Evans","Dennis","Malcolm","He has a face like a rat."],
+["Where does the zoo's boa constrictor say it wants to go?","Brazil","India","Australia","Peru","It was bred in captivity, so it has never been."],
+["What does Hagrid use to do magic secretly?","A pink umbrella","A walking stick","A fishing rod","A crossbow","Pieces of his old wand are hidden inside."],
+["How many staircases does Hogwarts have?","142","99","200","365","Some lead somewhere different on a Friday."],
+["What does Harry play to send Fluffy to sleep?","A flute","A harp","A violin","A whistle","Hagrid carved it for him."],
+["Which chess piece does Ron play as in the giant game?","A knight","A bishop","A castle","The king","He lets himself be taken so that Harry can win."],
+["What makes Devil's Snare let go?","Light and warmth","Cold water","Loud noise","Salt","Hermione forgets for a moment that she is a witch."],
+["What is the name of Colin Creevey's brother?","Dennis","Dean","Justin","Euan","He falls in the lake on his first night, and loves it."],
+["Which house is Justin Finch-Fletchley in?","Hufflepuff","Ravenclaw","Gryffindor","Slytherin","He had been put down for Eton."],
+["How many times has Lockhart won the Most-Charming-Smile Award?","Five","Three","Seven","Ten","He mentions it as often as possible."],
+["What is the name of Aunt Marge's favourite dog?","Ripper","Fang","Tyson","Butcher","He once chased Harry up a tree."],
+["Which name does Harry give on the Knight Bus?","Neville Longbottom","Ron Weasley","Dudley Dursley","Barny Weasley","He thought he was on the run."],
+["Who is sent to execute Buckbeak?","Walden Macnair","Antonin Dolohov","Corban Yaxley","Augustus Rookwood","He swings his axe at a fence instead."],
+["How many times does Hermione turn the Time-Turner to save Sirius?","Three","One","Two","Five","Dumbledore gave her the hint."],
+["How old must you be to enter the Triwizard Tournament?","Seventeen","Fifteen","Sixteen","Eighteen","Fred and George grow long white beards trying."],
+["How does Hagrid bring baby Harry to Privet Drive?","On a flying motorbike","On a hippogriff","By Portkey","On a broomstick","He borrowed it from young Sirius Black."],
+["What form does Professor Umbridge's Patronus take?","A cat","A toad","A poodle","A swan","It sits beside her at the Ministry."],
+["What does Sirius fall through when he dies?","A veiled archway","A trapdoor","A window","A mirror","Harry can hear whispering on the other side."],
+["Who betrays Dumbledore's Army?","Marietta Edgecombe","Cho Chang","Zacharias Smith","Michael Corner","Hermione had jinxed the sign-up sheet."],
+["What do Fred and George leave in a school corridor?","A swamp","A snowdrift","A bonfire","A waterfall","Professor Flitwick keeps a small piece of it."],
+["Which sweet treat is Professor Slughorn's favourite?","Crystallised pineapple","Sherbet lemons","Treacle tart","Turkish delight","Tom Riddle once brought him some."]]},
 {name:"The Library", q:[
 ["What does the A in R.A.B. stand for?","Arcturus","Alphard","Antares","Abraxas","The initials belong to Sirius's brother."],
 ["What was the name of Voldemort's grandfather on his mother's side?","Marvolo Gaunt","Morfin Gaunt","Corvinus Gaunt","Salazar Gaunt","He was proud of his Slytherin blood."],
@@ -350,7 +560,37 @@ const FLOORS = [
 ["Whose appearance does Harry take on at the Ministry?","Albert Runcorn","Reg Cattermole","Arnold Peasegood","Pius Thicknesse","He is tall, bearded and widely feared."],
 ["Whose appearance does Ron take on at the Ministry?","Reg Cattermole","Albert Runcorn","Perkins","Amos Diggory","He is asked to stop the rain in an office."],
 ["Whose appearance does Hermione take on at the Ministry?","Mafalda Hopkirk","Dolores Umbridge","Bertha Jorkins","Amelia Bones","This witch once wrote to Harry about underage magic."],
-["Which Gringotts vault held the Philosopher's Stone?","713","687","711","394","Hagrid empties it just before the break-in."]]},
+["Which Gringotts vault held the Philosopher's Stone?","713","687","711","394","Hagrid empties it just before the break-in."],
+["Whom does Harry pretend to be at Bill and Fleur's wedding?","Cousin Barny","Cousin Mafalda","Uncle Bilius","A Delacour cousin","The hair came from a boy in the village."],
+["What does Hermione use to carry nearly everything on the hunt?","A small beaded bag","A magical trunk","A rucksack","A sewing box","She put an Undetectable Extension Charm on it."],
+["Whom did Voldemort use to test the defences in the cave?","Kreacher","Dobby","Regulus Black","Peter Pettigrew","He was ordered to come home, so he did."],
+["Who steals the locket from Grimmauld Place?","Mundungus Fletcher","Kreacher","Dolores Umbridge","Severus Snape","He then has to hand it over as a bribe."],
+["In whose vault is Hufflepuff's cup hidden?","Bellatrix Lestrange's","Lucius Malfoy's","Voldemort's","Hepzibah Smith's","Everything in there multiplies and burns."],
+["Who starts the fire that destroys Ravenclaw's diadem?","Crabbe","Goyle","Draco","Ron","He could not control the spell."],
+["Where was the Horcrux ring hidden?","The Gaunts' ruined house","The Riddles' graveyard","The orphanage","The Ministry of Magic","It had been buried under the floor."],
+["Whose body does Nagini hide in at Godric's Hollow?","Bathilda Bagshot's","Kendra Dumbledore's","Muriel Prewett's","Griselda Marchbanks's","Harry has walked right into a trap."],
+["Whom does Hermione disguise herself as at Gringotts?","Bellatrix Lestrange","Narcissa Malfoy","Alecto Carrow","Pansy Parkinson","She used a single long black hair."],
+["Which false name does Ron use at Gringotts?","Dragomir Despard","Vernon Dudley","Barny Weasley","Stan Shunpike","He is supposed to be a foreign visitor."],
+["How does Snape die?","Nagini bites him","Voldemort curses him","He falls from a tower","Harry's spell rebounds","Voldemort wanted to be master of a wand."],
+["Where does Snape die?","The Shrieking Shack","The boathouse","The Great Hall","The Astronomy Tower","The films moved it somewhere else."],
+["Which Hogwarts teacher is murdered at Malfoy Manor?","Charity Burbage","Septima Vector","Aurora Sinistra","Rolanda Hooch","She taught Muggle Studies."],
+["What are the first names of the Carrows?","Amycus and Alecto","Amos and Alice","Antonin and Agnes","Augustus and Aurora","They are brother and sister."],
+["Which prisoner shares a cellar with Luna?","Mr Ollivander","Mr Fortescue","Mr Borgin","Mr Diggory","She was a great comfort to him."],
+["Which foreign wandmaker does Voldemort hunt for?","Gregorovitch","Karkaroff","Despard","Dolohov","He once boasted about a very famous wand."],
+["Who stole the Elder Wand from its wandmaker?","Grindelwald","Voldemort","Dumbledore","Karkaroff","He jumped out of the window, laughing."],
+["Which book does Rita Skeeter write about Dumbledore?","The Life and Lies of Albus Dumbledore","Dumbledore: Saint or Scoundrel","The Dumbledore Files","Behind the Beard","She claims to have finished it in four weeks."],
+["Who writes a kind obituary of Dumbledore?","Elphias Doge","Aberforth Dumbledore","Rufus Scrimgeour","Minerva McGonagall","They met on their first day at school."],
+["Whose spell breaks Harry's holly wand?","Hermione's","Voldemort's","Ron's","Bellatrix's","Her Blasting Curse rebounded."],
+["Who was the Elder Wand's master just before Harry?","Draco Malfoy","Severus Snape","Voldemort","Albus Dumbledore","He never knew that he had it."],
+["Which word joins the portraits on Luna's bedroom ceiling?","Friends","Family","Hope","Always","It is written over and over in gold."],
+["What blows up in the Lovegoods' house?","An Erumpent horn","A printing press","A cauldron","A Snorkack horn","Hermione had warned him about it."],
+["Whose portrait does Hermione carry in her bag?","Phineas Nigellus Black","Sir Cadogan","Armando Dippet","Ariana Dumbledore","He was once a headmaster of Hogwarts."],
+["Who becomes Minister for Magic after Voldemort falls?","Kingsley Shacklebolt","Arthur Weasley","Percy Weasley","Amos Diggory","He begins as a temporary Minister."],
+["Whose tapestry hangs opposite the Room of Requirement?","Barnabas the Barmy","Uric the Oddball","Wendelin the Weird","Gregory the Smarmy","He is trying to teach trolls ballet."],
+["Where does Harry find Moody's magical eye?","On Umbridge's office door","In Borgin and Burkes","At Malfoy Manor","In Mundungus's sack","He takes it, and buries it in a wood."],
+["Who is cursed by an opal necklace?","Katie Bell","Alicia Spinnet","Lavender Brown","Romilda Vane","It touched her skin through a hole in her glove."],
+["Who is under the Imperius Curse at the Three Broomsticks?","Madam Rosmerta","Aberforth","Hagrid","Mundungus Fletcher","She was helping Draco without knowing it."],
+["What nearly poisons Ron on his birthday?","A bottle of mead","A box of chocolates","A cup of tea","A slice of cake","It had been meant for Dumbledore."]]},
 {name:"The Star Room", q:[
 ["Which Peverell brother owned the Invisibility Cloak?","Ignotus","Antioch","Cadmus","Marvolo","Harry is descended from him."],
 ["Which Peverell brother owned the Elder Wand?","Antioch","Ignotus","Cadmus","Barnabas","Boasting about it cost him his life."],
@@ -371,7 +611,37 @@ const FLOORS = [
 ["What is the first name of Mr Fortescue, the ice cream seller?","Florean","Fabian","Fenwick","Ferdinand","He helps Harry with his history essays."],
 ["Which school does Dudley go to?","Smeltings","Stonewall High","St Brutus's","Eton","The uniform includes a knobbly stick."],
 ["What is the name of Uncle Vernon's company?","Grunnings","Smeltings","Drills and Sons","Dursley and Mason","It makes drills."],
-["What is Mrs Figg's first name?","Arabella","Augusta","Amelia","Araminta","She is a Squib who loves cats."]]},
+["What is Mrs Figg's first name?","Arabella","Augusta","Amelia","Araminta","She is a Squib who loves cats."],
+["Who teaches Arithmancy?","Professor Vector","Professor Sinistra","Professor Burbage","Professor Kettleburn","She sets a great deal of homework."],
+["Who teaches Astronomy?","Professor Sinistra","Professor Vector","Professor Grubbly-Plank","Professor Binns","Lessons are held at midnight."],
+["Who taught Care of Magical Creatures before Hagrid?","Professor Kettleburn","Professor Merrythought","Professor Grubbly-Plank","Professor Dippet","He retired to enjoy his remaining limbs."],
+["Who takes Hagrid's classes while he is away?","Professor Grubbly-Plank","Professor Kettleburn","Professor Tofty","Charlie Weasley","She smokes a pipe."],
+["Who is the Hogwarts librarian?","Madam Pince","Madam Hooch","Madam Malkin","Madam Puddifoot","Do not let her catch you eating."],
+["Which Hufflepuff commentates and insults Harry's team?","Zacharias Smith","Ernie Macmillan","Justin Finch-Fletchley","Wayne Hopkins","Ginny flies straight into his podium."],
+["What was the final score of the World Cup in Harry's fourth book?","170 to 160","160 to 150","180 to 170","190 to 160","The Weasley twins predicted how it would end."],
+["Which of these players is an Irish Chaser?","Mullet","Ivanova","Levski","Dimitrov","The other three play for Bulgaria."],
+["In Beedle's tale, what kind of stump does Babbitty Rabbitty have?","A cackling one","A hopping one","A weeping one","A golden one","Ron grew up with these stories."],
+["In Beedle's tale, whose heart is hairy?","The warlock's","The king's","The troll's","The youngest brother's","He locked it away to avoid falling in love."],
+["Which centaur is black-haired and wild-looking?","Bane","Ronan","Firenze","Magorian","He is furious that Harry was given a ride."],
+["What does the Hogwarts motto warn you never to tickle?","A sleeping dragon","A sleeping giant","An angry hippogriff","A hungry troll","On the school crest it is in Latin."],
+["What is Dumbledore's favourite flavour of jam?","Raspberry","Strawberry","Blackcurrant","Gooseberry","He uses it as a security question."],
+["What does Dumbledore say he sees in the Mirror of Erised?","Himself holding woollen socks","Himself as Minister","His old school friends","Nothing but himself","People will insist on giving him books."],
+["What is the first Gryffindor password Harry learns?","Caput Draconis","Pig snout","Wattlebird","Fortuna Major","Percy tells the first-years."],
+["Whose portrait replaces the Fat Lady for a while?","Sir Cadogan","Phineas Nigellus","Violet","Barnabas the Barmy","He keeps challenging everyone to duels."],
+["What is the motto of the Black family?","Toujours Pur","Semper Niger","Sanguis Primus","Noblesse Pure","It is French, and means always pure."],
+["Who wrote Quidditch Through the Ages?","Kennilworthy Whisp","Newt Scamander","Gilderoy Lockhart","Quentin Trimble","Snape takes Harry's copy away."],
+["Who wrote The Standard Book of Spells?","Miranda Goshawk","Emeric Switch","Phyllida Spore","Arsenius Jigger","There is a new one for each school year."],
+["Who wrote One Thousand Magical Herbs and Fungi?","Phyllida Spore","Miranda Goshawk","Pomona Sprout","Bathilda Bagshot","Her surname suits her subject."],
+["Which textbook bites its readers?","The Monster Book of Monsters","Fantastic Beasts and Where to Find Them","Magical Drafts and Potions","Unfogging the Future","You need to stroke its spine."],
+["Complete the Lockhart title: Gadding with...","Ghouls","Goblins","Ghosts","Giants","Every one of his books was on the class list."],
+["What is the name of Rita Skeeter's photographer?","Bozo","Dirk","Colin","Barnabas","He carries a large, smoking camera."],
+["How many O.W.L.s did Fred and George get each?","Three","Five","Seven","One","Their mother was not impressed."],
+["What grade does Harry get in his Astronomy O.W.L.?","Acceptable","Outstanding","Exceeds Expectations","Poor","The exam was interrupted by an attack on Hagrid."],
+["In which O.W.L. does Hermione miss out on an Outstanding?","Defence Against the Dark Arts","Potions","History of Magic","Ancient Runes","She still exceeded expectations."],
+["How many students, including Harry, fly to the Ministry to save Sirius?","Six","Three","Five","Eight","They travel by thestral."],
+["Where does Tom Riddle work after leaving school?","Borgin and Burkes","Gringotts","The Ministry of Magic","Ollivanders","Everyone had expected great things of him."],
+["Which potion is made with powdered root of asphodel and wormwood?","The Draught of Living Death","The Draught of Peace","The Wolfsbane Potion","Veritaserum","It is the first thing Snape ever asks Harry."],
+["What is another name for wolfsbane?","Monkshood","Wormwood","Asphodel","Belladonna","It also goes by the name of aconite."]]},
 {name:"The Lantern Room", q:[
 ["How long is Harry's holly wand?","Eleven inches","Ten and a quarter inches","Twelve and a half inches","Nine inches","Mr Ollivander calls it nice and supple."],
 ["How long is Voldemort's yew wand?","Thirteen and a half inches","Eleven inches","Fourteen and a half inches","Twelve and a quarter inches","Mr Ollivander tells Harry this when he sells him its brother."],
@@ -392,7 +662,37 @@ const FLOORS = [
 ["Who leads the Headless Hunt?","Sir Patrick Delaney-Podmore","Sir Cadogan","Sir Nicholas de Mimsy-Porpington","Sir Properly Decapitated-Smythe","He keeps turning down Nick's application."],
 ["What does the scar above Dumbledore's knee look like?","A map of the London Underground","A map of Hogwarts","The face of a phoenix","The number seven","He says scars can come in useful."],
 ["Who first owned the watch Mrs Weasley gives Harry?","Fabian Prewett","Gideon Prewett","Arthur Weasley","Bilius Weasley","He was her brother, and it has a dent on the back."],
-["Which relative gave Neville his toad?","Great-Uncle Algie","His grandmother","Great-Aunt Enid","His grandfather","The same man once dropped him out of a window."]]}
+["Which relative gave Neville his toad?","Great-Uncle Algie","His grandmother","Great-Aunt Enid","His grandfather","The same man once dropped him out of a window."],
+["What wood was Lily Potter's wand made from?","Willow","Mahogany","Vine","Ash","It was a nice wand for Charms work."],
+["What wood is Draco's wand made from?","Hawthorn","Hornbeam","Elm","Walnut","Harry wins it at Malfoy Manor."],
+["What wood is Hermione's wand made from?","Vine","Willow","Cherry","Holly","It has a dragon heartstring core."],
+["What wood is Cedric's wand made from?","Ash","Oak","Beech","Maple","Its hair came from a very large unicorn."],
+["What wood is Fleur's wand made from?","Rosewood","Cherry","Birch","Ivy","Mr Ollivander checks it before the tournament."],
+["What wood is the wand Mr Ollivander makes for Wormtail?","Chestnut","Cedar","Blackthorn","Alder","He was forced to make it while a prisoner."],
+["What wood is Lucius Malfoy's wand made from?","Elm","Ebony","Yew","Hawthorn","Voldemort borrows it, and it is destroyed."],
+["How long was Lily Potter's wand?","Ten and a quarter inches","Eleven inches","Nine and a half inches","Twelve inches","It was described as swishy."],
+["Since when has the Ollivander family made fine wands?","382 BC","45 BC","AD 990","AD 1382","The date is painted over the shop door."],
+["How much does Harry pay for his first wand?","Seven Galleons","Five Galleons","Ten Galleons","Twelve Galleons","A bargain, as it turns out."],
+["How much does each pair of Omnioculars cost?","Ten Galleons","Five Galleons","Seven Galleons","Fifteen Galleons","Harry buys three pairs at the World Cup."],
+["How much do the Weasleys win in the Daily Prophet draw?","700 Galleons","500 Galleons","1000 Galleons","350 Galleons","They spend most of it on a trip to Egypt."],
+["Which Ministry witch goes missing in Albania?","Bertha Jorkins","Amelia Bones","Mafalda Hopkirk","Emmeline Vance","Everyone thinks she has simply got lost."],
+["Which Ministry official visits the Gaunts' house?","Bob Ogden","Broderick Bode","Arnold Peasegood","Dirk Cresswell","Dumbledore collected his memory of it."],
+["Which girl did young Tom Riddle take into the cave?","Amy Benson","Martha Cole","Alice Stubbs","Mary Bishop","She was never quite right afterwards."],
+["Whose rabbit was found hanging at the orphanage?","Billy Stubbs's","Dennis Bishop's","Eric Whalley's","Tommy Bryce's","He had argued with Tom the day before."],
+["What shape is Nearly Headless Nick's deathday cake?","A tombstone","A coffin","A skull","An axe","It is covered in grey icing."],
+["What is the name of the Fat Lady's friend?","Violet","Viola","Myrtle","Beatrix","They get through a great deal of wine at Christmas."],
+["What is the password to Dumbledore's office in Harry's sixth year?","Acid Pops","Sherbet lemon","Fizzing Whizbee","Cockroach cluster","He mentions it in a letter to Harry."],
+["What is Dolores Umbridge's middle name?","Jane","Anne","Ruth","Joyce","It is there on her Educational Decrees."],
+["What is Percy Weasley's middle name?","Ignatius","Bilius","Septimus","Arthur","Harry hears it at a Ministry hearing."],
+["What is Ron's middle name?","Bilius","Ignatius","Fabian","Arthur","He shares it with an uncle who saw a Grim."],
+["In which year was the Statute of Secrecy signed?","1689","1589","1709","1752","Wizards went into hiding for good."],
+["What is the number of Harry's room at the Leaky Cauldron?","Eleven","Seven","Nine","Thirteen","He stays there before his third year."],
+["How many birthday presents does Dudley count at first?","Thirty-six","Thirty-two","Thirty-nine","Twenty-eight","He got more than that last year, and is not happy."],
+["At which hotel do the Dursleys hide from the letters?","The Railview Hotel","The Seaview Hotel","The Grand Hotel","The Station Hotel","It is a gloomy place in Cokeworth."],
+["What is Viktor Krum's famous diving move called?","The Wronski Feint","The Porskoff Ploy","The Sloth Grip Roll","The Starfish and Stick","It tricks the other Seeker into the ground."],
+["What is the name of Filch's magic course by post?","Kwikspell","Speedy Spells","Magic by Mail","Wizard Ways","Harry sees the envelope on his desk."],
+["Which closed-down shop hides the entrance to St Mungo's?","Purge and Dowse","Slug and Jiggers","Twine and Sons","Bodkin and Bright","You speak to a dummy in the window."],
+["In which ward is Mr Weasley treated for his snake bite?","The Dai Llewellyn Ward","The Janus Thickey Ward","The Mungo Bonham Ward","The Urquhart Rackharrow Ward","It is for serious bites."]]}
 ];
 
 /* ---------- sound: effects are made live in the browser, music is music.mp3 ---------- */
@@ -537,7 +837,7 @@ async function board(quiet){
 }
 
 
-const $ = id => document.getElementById(id), SECONDS = 20, TOP = FLOORS.length;
+const $ = id => document.getElementById(id), SECONDS = 20, PICK = 20, TOP = FLOORS.length;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let floor = 0, round, i, results, failed, answered, tick;
 
@@ -689,14 +989,14 @@ async function refresh(quiet){
 }
 setInterval(()=>{ if(online()&&!document.hidden) refresh(true); },10000);
 document.addEventListener("visibilitychange",()=>{ if(online()&&!document.hidden) refresh(true); });
-function begin(n){ floor=n; round=shuffle(FLOORS[n].q); i=0; results=[]; failed=false; drawSeal(n); show("quiz"); ask(); }
+function begin(n){ floor=n; round=shuffle(FLOORS[n].q).slice(0,PICK); i=0; results=[]; failed=false; drawSeal(n); show("quiz"); ask(); }
 function drawCandles(){
   $("candles").replaceChildren(...round.map((_,n) => { const c=el("i","candle "+(n<results.length?(results[n]?"lit":"out"):n===i?"now":"wait")); c.style.animationDelay=-(n*.37%3)+"s"; c.style.height=(28+n*5%13)+"px"; return c; }));
 }
 function ask(){
   const q=round[i]; answered=false; drawCandles();
   $("count").textContent = FLOORS[floor].name+(failed?" (practice)":"")+", "+(i+1)+" of "+round.length;
-  $("question").textContent=q[0]; $("note").textContent=""; $("next").hidden=$("practise").hidden=true;
+  $("question").textContent=q[0]; $("note").textContent=""; $("next").hidden=$("practise").hidden=true; $("quit").hidden=!failed;
   $("answers").replaceChildren(...shuffle(q.slice(1,5)).map(a => { const b=el("button","answer"); b.dataset.a=a; b.append(el("span","",a),el("span","mark")); b.onclick=()=>answer(a,b); return b; }));
   $("page").scrollTo(0,0); $("question").focus({preventScroll:true});
   clearInterval(tick); $("clock").textContent="";
@@ -714,7 +1014,7 @@ function answer(a,button){
   $("note").textContent=(ok?"Right! ":a===null?"Out of time. ":"")+q[5]+(first?" You stay on floor "+(floor+1)+" and start it again.":"");
   const nx=$("next"); nx.hidden=false;
   if (last){ nx.textContent="See how you did"; nx.onclick=finish; }
-  else if (first){ nx.textContent="Try this floor again"; nx.onclick=()=>begin(floor); $("practise").hidden=false; }
+  else if (first){ nx.textContent="Try this floor again"; nx.onclick=()=>begin(floor); $("practise").hidden=$("quit").hidden=false; }
   else { nx.textContent="Next question"; nx.onclick=step; }
   const ready=()=>{ if($("quiz").hidden||!answered) return; nx.focus({preventScroll:true}); (first&&!last?$("practise"):nx).scrollIntoView({block:"nearest"}); };
   if(first) setTimeout(()=>{ if(!$("quiz").hidden&&answered&&round[i]===q) tumble(ready); },900); else ready();
@@ -734,7 +1034,7 @@ function finish(){
     burst(); setTimeout(burst,450); if(top) for(let k=2;k<9;k++) setTimeout(burst,k*450);
   } else {
     $("scene").innerHTML=outScene; $("result").textContent="So close to the stairs";
-    $("verdict").textContent=right+" of 20 right. You are still on floor "+(floor+1)+". The next door opens for all 20, and the questions will come in a new order.";
+    $("verdict").textContent=right+" of 20 right. You are still on floor "+(floor+1)+". The next door opens for all 20, and you will get a fresh mix of questions.";
     $("go").textContent="Try this floor again"; $("go").onclick=()=>begin(floor);
   }
   $("result").focus({preventScroll:true});

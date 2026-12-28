@@ -7,7 +7,7 @@ A Harry Potter trivia climb. Ten floors, twenty questions each, and one wrong an
 ## How it works
 
 - Pass a floor with 20 out of 20 to light its window and unlock the next one.
-- Questions get harder as you climb, and come in a new order every time.
+- Questions get harder as you climb. Each floor has 50, and every attempt draws 20 of them at random.
 - Players enter a name and dress up a silly avatar, which shows on the tower and the leaderboard.
 - Progress is saved in their own browser.
 - Music and sound effects have separate on/off buttons.
@@ -31,7 +31,7 @@ The questions are in `index.html`. Search for `const FLOORS`. Each question is o
 ["Question?", "Correct answer", "Wrong", "Wrong", "Wrong", "Note shown afterwards"],
 ```
 
-The game shuffles the answers. Keep the commas and quotation marks as they are.
+The game shuffles the answers. Each floor can hold any number of questions from 20 up. Keep the commas and quotation marks as they are.
 
 ## Credits
 
