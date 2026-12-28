@@ -79,6 +79,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .known button{display:flex;align-items:center;gap:8px;min-height:48px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 16px;background:#23265a;border:1px solid #6a6ba8;border-radius:10px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .links button{min-height:48px;background:#23265a;border:1px solid #6a6ba8;border-radius:10px}
+.links .wide{grid-column:1/-1}
+.place{margin-top:10px;padding:16px;background:#23265a;border:1px solid var(--gold);border-radius:10px}
+.place input{width:100%;min-height:46px;margin-top:12px;padding:0 12px;color:var(--wax);background:#14163a;border:1px solid #6a6ba8;border-radius:8px;font:500 1rem var(--body);text-overflow:ellipsis}
+.place .primary{margin-top:12px}.place .dim{margin-top:10px;min-height:1.4em}
 .links #lookdone{background:var(--gold);color:#2b1804;border:0;font:700 1.25rem var(--head)}
 #fall{position:fixed;inset:0;z-index:6;overflow:hidden;background:#171a3d;cursor:pointer}
 #fall .wall{position:absolute;left:50%;top:0;width:min(100%,560px);height:calc(100% + 344px);transform:translateX(-50%);background-size:100% 344px}
@@ -146,6 +150,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
     <form id="enter"><label class="field">Who is climbing the tower?<input id="name" maxlength="20" autocomplete="off" required placeholder="Your name or a nickname"></label>
       <p class="dim" style="margin-top:8px">Other players see this name on the leaderboard.</p>
       <button class="primary">Enter the tower</button></form>
+    <p class="dim" id="doornote" role="status" style="margin-top:14px"></p>
     <div id="again" hidden><p style="margin-top:24px">Played here before?</p><div class="known" id="known"></div></div>
   </section>
   <section id="look" hidden>
@@ -166,7 +171,13 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
     <p style="margin-top:12px">Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.</p>
     <button class="primary" id="climb"></button>
     <label class="timer"><input type="checkbox" id="timed"> Harder: 20 seconds per question</label>
-    <div class="links"><button id="seeboard">Leaderboard</button><button id="switch">Change player</button></div>
+    <div class="links"><button id="seeboard">Leaderboard</button><button id="switch">Change player</button><button id="keep" class="wide">Save my place</button></div>
+    <div id="place" class="place" hidden>
+      <p>This is your private comeback link. Open it in any browser or phone to carry on with your floors and avatar. Keep it to yourself: anyone who has it can play as you.</p>
+      <input id="placelink" readonly aria-label="Comeback link">
+      <button class="primary" id="copyplace">Copy my link</button>
+      <p class="dim" id="placenote" role="status"></p>
+    </div>
     <div class="tower"><div id="moon" aria-hidden="true"></div><div id="art" aria-hidden="true"></div><div class="rows" id="rows"></div></div>
     <button class="plain" id="reset" hidden>Start over from floor 1</button>
   </section>
@@ -845,6 +856,15 @@ async function call(fn,body){
   if(!r.ok) throw new Error(fn+" "+r.status); return r.status===204?null:r.json();
 }
 async function share(){ if(online()&&me()) try { await call("wandlight_save",{p_id:data.current,p_name:me().name,p_floor:me().best,p_avatar:me().look}) } catch(e){ console.warn(e) } }
+/* a private link that brings a climber, floors and all, into another browser or phone */
+const placeLink = () => location.origin+location.pathname+"#me="+data.current;
+async function comeBack(id){
+  if(!online()) throw new Error("offline");
+  const got=(await call("wandlight_load",{p_id:id}))[0]; if(!got) return false;
+  const here=data.players[id], best=Math.max(got.floor,here?here.best:0);
+  for(const k in data.players) if(k!==id&&data.players[k].name.toLowerCase()===got.name.toLowerCase()&&data.players[k].best<=best) delete data.players[k];
+  data.players[id]={name:got.name,look:got.avatar,floor:best,best,at:here?here.at:Date.now(),seen:true}; data.current=id; store(); return true;
+}
 const localBoard = () => Object.entries(data.players).map(([id,p])=>({name:p.name,avatar:p.look,floor:p.best,at:p.at,me:id===data.current})).sort((a,b)=>b.floor-a.floor||a.at-b.at);
 /* quiet = just look, without saving anything */
 async function board(quiet){
@@ -864,7 +884,7 @@ const th = () => lang==="th" && window.THAI;
 const t = (text,...v) => ((th()&&THAI.ui[text])||text).replace(/\{(\d)\}/g,(_,n)=>v[n]);
 const room = n => th() ? THAI.floors[n] : FLOORS[n];
 const STATIC = []; { const w=document.createTreeWalker($("page"),NodeFilter.SHOW_TEXT); while(w.nextNode()){ const x=w.currentNode, k=x.data.trim(); if(k&&!x.parentNode.closest("#lang")) STATIC.push([x,k]); } }
-function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=180bd570"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
+function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=8637890e"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
 async function speak(to){
   if(to==="th") try { await loadThai(); } catch(e){ to="en"; }
   lang=to; document.documentElement.lang=to; try { localStorage.setItem("wandlight-lang",to) } catch(e){}
@@ -966,7 +986,7 @@ function tumble(then){
 /* ---------- game ---------- */
 function tower(){
   const done = passed();
-  show("start"); drawTower(done);
+  show("start"); drawTower(done); $("place").hidden=true;
   $("climb").textContent = done===TOP ? t("Play the top floor again") : done ? t("Climb to floor {0}",done+1) : t("Knock on the front door");
   $("climb").onclick = () => begin(Math.min(done,TOP-1));
   $("reset").hidden = !done;
@@ -992,7 +1012,7 @@ function drawLook(){
 }
 function dress(l){ me().look=l; store(); Sound.play("tap"); drawLook(); }
 function door(){
-  show("door"); $("name").value="";
+  show("door"); $("name").value=""; $("doornote").textContent="";
   const old=Object.values(data.players); $("again").hidden=!old.length;
   $("known").replaceChildren(...old.map(p=>{ const b=el("button"); b.innerHTML=avatar(p.look,30); b.append(el("span","",p.name)); b.onclick=()=>enter(p.name); return b; }));
 }
@@ -1081,6 +1101,18 @@ function finish(){
 }
 $("practise").onclick=step; $("quit").onclick=tower; $("home").onclick=tower;
 $("reset").onclick=()=>{ if(confirm(t("Put out every window and start again from floor 1?"))){ save(0); tower(); } };
+$("keep").onclick=()=>{ const box=$("place"); box.hidden=!box.hidden; if(box.hidden) return; share(); $("placelink").value=placeLink(); $("placenote").textContent=""; box.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"}); };
+$("copyplace").onclick=async()=>{ let ok=false; try { await navigator.clipboard.writeText(placeLink()); ok=true; } catch(e){ $("placelink").focus(); $("placelink").setSelectionRange(0,999); try { ok=document.execCommand("copy"); } catch(e){} } $("placenote").textContent=t(ok?"Copied. Paste it somewhere safe, like a message to yourself.":"Press and hold the link to copy it."); };
+/* open the game with a comeback link, or as usual */
+async function arrive(){
+  const m=location.hash.match(/^#me=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i), old=me();
+  if(!m) return old?tower():door();
+  history.replaceState(null,"",location.pathname+location.search);
+  let problem=""; try { if(!await comeBack(m[1].toLowerCase())) problem="That comeback link doesn't match any climber."; } catch(e){ console.warn(e); problem="Couldn't reach the leaderboard to bring your climber back. Check your connection and open the link again."; }
+  if(!problem) return tower();
+  door(); $("doornote").textContent=t(problem);
+}
+addEventListener("hashchange",()=>{ if(location.hash.startsWith("#me=")) arrive(); });
 $("enter").onsubmit=e=>{ e.preventDefault(); enter($("name").value); };
 $("seeboard").onclick=ranks; $("who").onclick=wardrobe; $("lookdone").onclick=()=>{ Sound.play("enter"); tower(); };
 $("surprise").onclick=()=>dress(randomLook()); $("fromboard").onclick=tower; $("switch").onclick=door;
@@ -1089,7 +1121,7 @@ for (const k of ["music","fx"]){ const b=$(k), draw=()=>b.setAttribute("aria-pre
 document.addEventListener("click",()=>Sound.wake(),{capture:true});
 for (const b of $("lang").children) b.onclick=async()=>{ const typed=$("name").value; await speak(b.dataset.lang); if(!$("door").hidden){ door(); $("name").value=typed; } else if(!$("start").hidden) tower(); };
 drawSky();
-{ let want=""; try { want=localStorage.getItem("wandlight-lang")||""; } catch(e){} speak(want||(/^th/i.test(navigator.language)?"th":"en")).then(()=>me()?tower():door()); }
+{ let want=""; try { want=localStorage.getItem("wandlight-lang")||""; } catch(e){} speak(want||(/^th/i.test(navigator.language)?"th":"en")).then(arrive); }
 </script>
 </body>
 </html>

@@ -117,7 +117,14 @@ ui: {
  "Book {0}, {1}": "เล่ม {0} {1}",
  "The Tales of Beedle the Bard": "นิทานของบีเดิลยอดกวี",
  "Quidditch Through the Ages": "ควิดดิชในยุคต่างๆ",
- "The first film": "ภาพยนตร์ภาคแรก"
+ "The first film": "ภาพยนตร์ภาคแรก",
+ "Save my place": "บันทึกที่ของฉัน",
+ "This is your private comeback link. Open it in any browser or phone to carry on with your floors and avatar. Keep it to yourself: anyone who has it can play as you.": "นี่คือลิงก์ส่วนตัวสำหรับกลับมาเล่นต่อ เปิดในเบราว์เซอร์หรือมือถือเครื่องไหนก็ได้ ชั้นและตัวละครจะตามไปด้วย อย่าส่งให้ใคร เพราะใครมีลิงก์นี้ก็เล่นเป็นคุณได้",
+ "Copy my link": "คัดลอกลิงก์",
+ "Copied. Paste it somewhere safe, like a message to yourself.": "คัดลอกแล้ว เก็บไว้ในที่ปลอดภัย เช่น ส่งข้อความหาตัวเอง",
+ "Press and hold the link to copy it.": "กดค้างที่ลิงก์เพื่อคัดลอก",
+ "That comeback link doesn't match any climber.": "ลิงก์นี้ไม่ตรงกับนักปีนคนไหนเลย",
+ "Couldn't reach the leaderboard to bring your climber back. Check your connection and open the link again.": "เชื่อมต่อกระดานคะแนนไม่ได้ จึงพานักปีนของคุณกลับมาไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วเปิดลิงก์อีกครั้ง"
 },
 floors: [
 {name:"ประตูหน้า", q:[

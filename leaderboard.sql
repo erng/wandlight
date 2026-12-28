@@ -35,3 +35,12 @@ revoke execute on function public.wandlight_save(uuid, text, int, text) from pub
 revoke execute on function public.wandlight_board(uuid) from public;
 grant execute on function public.wandlight_save(uuid, text, int, text) to anon, authenticated;
 grant execute on function public.wandlight_board(uuid) to anon, authenticated;
+
+-- Read only: gives back one climber to whoever holds their private id (the comeback link).
+create function public.wandlight_load(p_id uuid)
+returns table (name text, avatar text, floor int)
+language sql stable security definer set search_path = '' as $$
+  select w.name, w.avatar, w.floor from public.wandlight_players w where w.id = p_id;
+$$;
+revoke execute on function public.wandlight_load(uuid) from public;
+grant execute on function public.wandlight_load(uuid) to anon, authenticated;

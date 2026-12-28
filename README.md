@@ -9,7 +9,7 @@ A Harry Potter trivia climb. Ten floors, twenty questions each, and one wrong an
 - Pass a floor with 20 out of 20 to light its window and unlock the next one.
 - Questions get harder as you climb. Each floor has 50, and every attempt draws 20 of them at random.
 - Players enter a name and dress up a silly avatar, which shows on the tower and the leaderboard.
-- Progress is saved in their own browser.
+- Progress is saved in their own browser. **Save my place** on the tower gives a private link that carries it to another browser or phone.
 - Music and sound effects have separate on/off buttons.
 - To change the song, replace `music.mp3` with another file of the same name.
 
