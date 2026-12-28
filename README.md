@@ -33,6 +33,10 @@ The questions are in `index.html`. Search for `const FLOORS`. Each question is o
 
 The game shuffles the answers. Each floor can hold any number of questions from 20 up. Keep the commas and quotation marks as they are.
 
+## Thai
+
+The game is in English and Thai, with a switch at the top of the first screen and the tower. Phones set to Thai start in Thai. All the Thai text is in `thai.js`, with questions in the same order and format as the English ones. The two lists are separate, so add or fix a question in both.
+
 ## Credits
 
-An unofficial fan game based on the books, not affiliated with J.K. Rowling, her publishers or Warner Bros. The artwork and sound effects are original. The background music is "Snowfall and Spells". The fonts are Mystery Quest, Almendra and Alegreya Sans, used under the SIL Open Font License.
+An unofficial fan game based on the books, not affiliated with J.K. Rowling, her publishers or Warner Bros. The artwork and sound effects are original. The background music is "Snowfall and Spells". The fonts are Mystery Quest, Almendra, Alegreya Sans, Charm and Mali, used under the SIL Open Font License.
