@@ -529,10 +529,11 @@ async function call(fn,body){
 }
 async function share(){ if(online()&&me()) try { await call("wandlight_save",{p_id:data.current,p_name:me().name,p_floor:me().best,p_avatar:me().look}) } catch(e){ console.warn(e) } }
 const localBoard = () => Object.entries(data.players).map(([id,p])=>({name:p.name,avatar:p.look,floor:p.best,at:p.at,me:id===data.current})).sort((a,b)=>b.floor-a.floor||a.at-b.at);
-async function board(){
+/* quiet = just look, without saving anything */
+async function board(quiet){
   if(!online()) return {rows:localBoard(),note:"Players on this device. Whoever got highest first is on top."};
-  try { await share(); return {rows:await call("wandlight_board",{p_id:data.current}),note:"Everyone who has entered the tower. Whoever got highest first is on top."}; }
-  catch(e){ console.warn(e); return {rows:localBoard(),note:"The shared leaderboard can't be reached right now, so this shows players on this device."}; }
+  try { if(!quiet) await share(); return {rows:await call("wandlight_board",{p_id:data.current}),note:"Everyone who has entered the tower. Whoever got highest first is on top."}; }
+  catch(e){ console.warn(e); return {failed:true,rows:localBoard(),note:"The shared leaderboard can't be reached right now, so this shows players on this device."}; }
 }
 
 
@@ -641,12 +642,7 @@ function tower(){
     b.append(el("b","",f.name), el("span","","Floor "+(n+1)+(n<done?", lit":n===done?", open":", locked")));
     b.disabled = n>done; b.onclick = () => begin(n); return b;
   }).reverse());
-  board().then(({rows}) => FLOORS.forEach((f,n) => {
-    const here=rows.filter(p=>!p.me&&p.floor===n); if(!here.length) return;
-    const b=$("rows").children[TOP-1-n]; if(b.querySelector(".here")) return;
-    const h=el("span","here"); h.innerHTML=here.slice(0,4).map(p=>avatar(p.avatar,26)).join(""); if(here.length>4) h.append("+"+(here.length-4));
-    h.setAttribute("aria-label",here.map(p=>p.name).join(", ")+" here"); h.title=here.map(p=>p.name).join(", "); b.append(h);
-  }));
+  refresh();
 }
 function drawWho(id){
   const w=$("who"); w.hidden=!me()||id==="door"||id==="look"; if(w.hidden) return;
@@ -668,11 +664,31 @@ function door(){
   $("known").replaceChildren(...old.map(p=>{ const b=el("button"); b.innerHTML=avatar(p.look,30); b.append(el("span","",p.name)); b.onclick=()=>enter(p.name); return b; }));
 }
 function enter(name){ name=name.trim().replace(/\s+/g," ").slice(0,20); if(!name) return $("name").focus(); const fresh=signIn(name); Sound.wake(); Sound.play("enter"); fresh?wardrobe():tower(); }
-async function ranks(){
-  show("ranks"); $("rankrows").hidden=true; $("boardnote").textContent="Asking the owls...";
-  const {rows,note}=await board(); $("boardnote").textContent=note; $("rankrows").hidden=!rows.length;
-  $("rankrows").replaceChildren(...rows.map((p,n)=>{ const li=el("li",p.me?"you":""); const pet=el("span"); pet.innerHTML=avatar(p.avatar,44); li.append(el("span","n",n+1),pet,el("span","name",p.name),el("span","",p.floor>=TOP?"Whole tower lit":"On floor "+(p.floor+1))); return li; }));
+function drawHere(rows){
+  FLOORS.forEach((f,n) => {
+    const b=$("rows").children[TOP-1-n], old=b.querySelector(".here"); if(old) old.remove();
+    const here=rows.filter(p=>!p.me&&p.floor===n); if(!here.length) return;
+    const h=el("span","here"); h.innerHTML=here.slice(0,4).map(p=>avatar(p.avatar,26)).join(""); if(here.length>4) h.append("+"+(here.length-4));
+    h.setAttribute("aria-label",here.map(p=>p.name).join(", ")+" here"); h.title=here.map(p=>p.name).join(", "); b.append(h);
+  });
 }
+function drawRanks(rows){
+  $("rankrows").hidden=!rows.length;
+  $("rankrows").replaceChildren(...rows.map((p,n)=>{ const li=el("li",p.me?"you":""), pet=el("span"); pet.innerHTML=avatar(p.avatar,44); li.append(el("span","n",n+1),pet,el("span","name",p.name),el("span","",p.floor>=TOP?"Whole tower lit":"On floor "+(p.floor+1))); return li; }));
+}
+function ranks(){ show("ranks"); $("rankrows").hidden=true; $("boardnote").textContent="Asking the owls..."; refresh(); }
+/* the tower and the leaderboard look for news every 10 seconds while they are open */
+let asked=0, shown="";
+const watching = () => !$("ranks").hidden ? "ranks" : !$("start").hidden ? "start" : "";
+async function refresh(quiet){
+  const where=watching(), ask=++asked; if(!where||!me()) return;
+  const {rows,note,failed}=await board(quiet);
+  if(ask!==asked||where!==watching()||(quiet&&failed)) return;
+  const now=JSON.stringify([where,data.current,rows,note]); if(quiet&&now===shown) return; shown=now;
+  if(where==="ranks"){ if($("boardnote").textContent!==note) $("boardnote").textContent=note; drawRanks(rows); } else drawHere(rows);
+}
+setInterval(()=>{ if(online()&&!document.hidden) refresh(true); },10000);
+document.addEventListener("visibilitychange",()=>{ if(online()&&!document.hidden) refresh(true); });
 function begin(n){ floor=n; round=shuffle(FLOORS[n].q); i=0; results=[]; failed=false; drawSeal(n); show("quiz"); ask(); }
 function drawCandles(){
   $("candles").replaceChildren(...round.map((_,n) => { const c=el("i","candle "+(n<results.length?(results[n]?"lit":"out"):n===i?"now":"wait")); c.style.animationDelay=-(n*.37%3)+"s"; c.style.height=(28+n*5%13)+"px"; return c; }));
