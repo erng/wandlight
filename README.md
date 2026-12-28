@@ -1,10 +1,14 @@
 # Wandlight
 
-A Harry Potter trivia climb. Ten floors, twenty questions each, and one wrong answer restarts the floor you are on. You never lose a floor you have already lit.
+A Harry Potter trivia climb. Two towers and twenty floors. In the first tower, each floor asks twenty questions, and one wrong answer restarts the floor you are on. You never lose a floor you have already lit.
 
 **Play:** https://erng.github.io/wandlight/
 
-## How it works
+## The second tower
+
+Lighting all ten floors opens a second tower, floors 11 to 20, where every floor is a different game: true or false, emoji riddles, odd one out, who am I, spell duel, what came first, muddled letters, the potion lab, a lightning round and a final duel. Each floor draws 10 of its 30 questions, and one spare candle forgives a single mistake. Its questions are in `const GAMES` in `index.html`, and in `games` in `thai.js`.
+
+## How it works (first tower)
 
 - Pass a floor with 20 out of 20 to light its window and unlock the next one.
 - Questions get harder as you climb. Each floor has 50, and every attempt draws 20 of them at random.

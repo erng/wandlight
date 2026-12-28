@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes smoke{from{opacity:.55;transform:translateY(0)}to{opacity:0;transform:translateY(-24px)}}
 
 .bar{display:flex;justify-content:space-between;color:var(--dim);font-variant-numeric:tabular-nums}
-.candles{display:grid;grid-template-columns:repeat(20,1fr);height:78px;align-items:end;margin-bottom:26px}
+.candles{display:grid;grid-template-columns:repeat(var(--n,20),1fr);height:78px;align-items:end;margin-bottom:26px}
 .candle{position:relative;width:8px;height:34px;margin:0 auto;background:linear-gradient(90deg,#f6ecd2 60%,#cfbf97);border-radius:3px 3px 1px 1px;animation:bob 3s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-6px)}}
 .candle::after{content:"";position:absolute;left:0;top:-15px;width:8px;height:14px;background:linear-gradient(#ffdf8a,#ff9d3c);border-radius:50% 50% 50% 50%/70% 70% 30% 30%;box-shadow:0 0 12px 3px #ffb54766;opacity:0}
@@ -120,6 +120,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .paper::before,.paper::after{content:"";position:absolute;left:-6px;right:-6px;height:13px;background:linear-gradient(#f8edcf,#b8935a);border-radius:8px}
 .paper::before{top:-5px}.paper::after{bottom:-5px}
 .seal{position:absolute;z-index:1;left:50%;top:-27px;width:56px;height:56px;margin-left:-28px}
+.kind{margin:0 0 6px;font:700 1rem/1.3 var(--body);color:#7c3a1e}.kind:empty{display:none}
+.emoji{font-size:clamp(2.6rem,13vw,3.8rem)!important;line-height:1.3!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important}
+.clue{display:block;padding:7px 0;font-size:.85em}.clue+.clue{border-top:1px dashed #a97c4688}
+.pair{grid-template-columns:1fr 1fr}.pair .answer{justify-content:center;text-align:center;min-height:84px;font-size:1.15rem;flex-direction:column;gap:4px}
+.num{display:grid;place-items:center;flex:none;width:32px;height:32px;margin-right:12px;border:2px solid #6a6ba8;border-radius:50%;font-size:1rem}
+.order .answer{justify-content:flex-start}.order .answer .mark{margin-left:auto}.answer.chosen{border-color:var(--gold)}.chosen .num{background:var(--gold);border-color:var(--gold);color:#2b1804}
+.slots,.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.slots span{width:clamp(25px,7.6vw,40px);height:46px;display:grid;place-items:center;border-bottom:3px solid var(--gold);font:700 1.45rem var(--body)}
+.tiles{margin-top:10px}.tiles button{width:46px;height:50px;border:0;border-radius:8px;background:linear-gradient(#f4e8c6,#dcc288);color:var(--ink);font:700 1.4rem var(--body);box-shadow:0 3px 0 #8d6a35}
+.tiles button:disabled{opacity:.22;box-shadow:none}
+.slots.right span{border-color:var(--good);color:var(--good)}.slots.wrong span{border-color:var(--bad)}
+.tool{min-height:50px;width:100%;padding:0 14px;background:#23265a;border:1px solid #6a6ba8;border-radius:10px}.tool.go{background:var(--gold);color:#2b1804;border:0;font-weight:700}.tool:disabled{opacity:.45}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border:1px solid #6a6ba8;border-radius:10px;overflow:hidden}
+.tabs button{min-height:50px;padding:4px 8px;background:none;border:0;color:var(--dim)}.tabs button[aria-pressed=true]{background:#3a3d78;color:var(--gold);font-weight:700}
+.candle.spare{margin-left:auto;background:linear-gradient(90deg,#bfe4ef 60%,#7fb4c6)}.candle.spare::after{background:linear-gradient(#e6fbff,#58c4e6);box-shadow:0 0 12px 3px #58c4e666}
+.candle.spare.out{background:#7c7894}
 .answers{display:grid;gap:10px;margin:24px 0 14px}
 .answer{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:9px 16px;text-align:left;background:#23265a;border:2px solid #6a6ba8;border-radius:10px;font-weight:700}
 .answer:disabled{cursor:default;color:var(--dim)}
@@ -146,7 +162,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
   <div class="topbar"><button class="who" id="who" hidden></button><div class="lang" id="lang" role="group" aria-label="Language / ภาษา"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="th" lang="th">ไทย</button></div></div>
   <section id="door" hidden>
     <h1 tabindex="-1">Wandlight</h1>
-    <p style="margin-top:12px">A Harry Potter trivia climb. Ten floors, 20 questions each, and every door is locked.</p>
+    <p style="margin-top:12px">A Harry Potter trivia climb. Two towers, twenty floors, and every door is locked.</p>
     <form id="enter"><label class="field">Who is climbing the tower?<input id="name" maxlength="20" autocomplete="off" required placeholder="Your name or a nickname"></label>
       <p class="dim" style="margin-top:8px">Other players see this name on the leaderboard.</p>
       <button class="primary">Enter the tower</button></form>
@@ -168,7 +184,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
   </section>
   <section id="start" hidden>
     <h1 tabindex="-1">Wandlight</h1>
-    <p style="margin-top:12px">Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.</p>
+    <p id="rules" style="margin-top:12px"></p>
     <button class="primary" id="climb"></button>
     <label class="timer"><input type="checkbox" id="timed"> Harder: 20 seconds per question</label>
     <div class="links"><button id="seeboard">Leaderboard</button><button id="switch">Change player</button><button id="keep" class="wide">Save my place</button></div>
@@ -178,13 +194,14 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 26px;font-size:.95rem;color:
       <button class="primary" id="copyplace">Copy my link</button>
       <p class="dim" id="placenote" role="status"></p>
     </div>
+    <div class="tabs" id="tabs" role="group"><button></button><button></button></div>
     <div class="tower"><div id="moon" aria-hidden="true"></div><div id="art" aria-hidden="true"></div><div class="rows" id="rows"></div></div>
     <button class="plain" id="reset" hidden>Start over from floor 1</button>
   </section>
   <section id="quiz" hidden>
     <div class="bar"><span id="count"></span><span id="clock"></span></div>
     <div class="candles" id="candles" aria-hidden="true"></div>
-    <div class="paper"><div class="seal" id="seal" aria-hidden="true"></div><h2 id="question" tabindex="-1"></h2></div>
+    <div class="paper"><div class="seal" id="seal" aria-hidden="true"></div><p class="kind" id="kind"></p><h2 id="question" tabindex="-1"></h2></div>
     <div class="answers" id="answers"></div>
     <div role="status"><p class="note" id="note"></p><p class="source" id="source"></p></div>
     <button class="primary" id="next" hidden></button>
@@ -723,6 +740,323 @@ const FLOORS = [
 ["In which ward is Mr Weasley treated for his snake bite?","The Dai Llewellyn Ward","The Janus Thickey Ward","The Mungo Bonham Ward","The Urquhart Rackharrow Ward","It is for serious bites.","5.22"]]}
 ];
 
+/* THE SECOND TOWER: ten games. The last part of every line says where to find it in the books.
+   truth: T or F, statement, note.  emoji and the rest: the question or emoji, correct answer, three wrong, note.
+   odd: the odd one, three others, why.  who: three clues, answer, three wrong, note.
+   order: four events in the right order, note.  word: the word, a clue, note.  fast: question, right, wrong, note. */
+const GAMES = [
+{name:"True or False", kind:"truth", q:[
+["F","Hagrid finished all seven years at Hogwarts.","He was expelled in his third year.","2.13"],
+["T","First-years may bring an owl, a cat or a toad to Hogwarts.","It is in the letter. Ron brings a rat anyway.","1.5"],
+["F","Harry's parents are buried in Hogsmeade.","Their grave is in Godric's Hollow.","7.16"],
+["T","Ginny is the only girl among the Weasley children.","She has six older brothers.","1.6"],
+["F","Nobody at all can see a thestral.","You can if you have seen death.","5.21"],
+["T","Dumbledore's brother once got into trouble over a goat.","Dumbledore tells Hagrid this to cheer him up.","4.24"],
+["F","Crookshanks belonged to Hagrid before Hermione.","She bought him from a shop in Diagon Alley.","3.4"],
+["T","House-elves cook the meals at Hogwarts.","Hermione stops eating when she finds out.","4.12"],
+["F","A Remembrall tells you exactly what you forgot.","It only turns red. The rest is up to you.","1.9"],
+["T","The writing on the Mirror of Erised is backwards.","It says it shows not your face but your heart's desire.","1.12"],
+["F","The Firebolt was a birthday present.","It arrived at Christmas.","3.11"],
+["T","Moaning Myrtle was killed by the basilisk.","She saw a pair of great big yellow eyes.","2.16"],
+["F","The Knight Bus is bright green.","It is violently purple, with three decks.","3.3"],
+["T","Grawp calls Hermione \"Hermy\".","She finds this quite alarming.","5.33"],
+["F","The Slytherin common room is at the top of a tower.","It is down in the dungeons.","2.12"],
+["T","Ravenclaws answer a question to enter their common room.","If you get it wrong, you wait for someone else.","7.29"],
+["F","Professor Binns was very upset when he died.","He just got up to teach and left his body behind.","1.8"],
+["T","Harry nearly swallows the Snitch in his first match.","He catches it in his mouth.","1.11"],
+["F","Percy Weasley was never Head Boy.","He was, and he polished the badge a lot.","3.4"],
+["T","Scabbers has a toe missing.","It was the clue to who he really was.","3.17"],
+["F","Fleur wins the second task.","Grindylows stopped her, and she did not finish.","4.26"],
+["T","Dobby is paid for his work at Hogwarts.","He bargained Dumbledore down to less.","4.21"],
+["F","Dumbledore sacks Lupin for being a werewolf.","Lupin chose to resign.","3.22"],
+["T","Centaurs carry Umbridge off into the forest.","She had just insulted them.","5.33"],
+["F","Hermione takes Divination until her last year.","She walked out in the middle of a lesson.","3.15"],
+["T","Fred and George leave Hogwarts on broomsticks.","They tell Peeves to make trouble for Umbridge.","5.29"],
+["F","Voldemort gets his body back at Malfoy Manor.","It happens in a graveyard.","4.32"],
+["T","The prophecy could have been about Neville.","He was born one day before Harry.","5.37"],
+["F","Dragons made the sword of Gryffindor.","Goblins made it, and Griphook wants it back.","7.15"],
+["T","Harry names one of his sons after Snape.","Albus Severus is named after two headmasters.","7.37"]]},
+{name:"Emoji Riddles", kind:"emoji", q:[
+["🐀➡️👨","Peter Pettigrew","Sirius Black","Remus Lupin","Draco Malfoy","He spent twelve years as a pet rat.","3.17"],
+["🧦🆓🎉","Dobby","Kreacher","Winky","Griphook","One sock was all it took.","2.18"],
+["🕷️🌲👑","Aragog","Nagini","Fluffy","Buckbeak","He rules a huge family in the forest.","2.15"],
+["📓✒️🐍","Tom Riddle's diary","The Marauder's Map","The Monster Book","Hogwarts: A History","Write in it, and it writes back.","2.13"],
+["🏃🧱🚂","Platform Nine and Three-Quarters","Gringotts","The Leaky Cauldron","Azkaban","If you are nervous, take it at a run.","1.6"],
+["🪞❤️👀","The Mirror of Erised","The Pensieve","The Foe-Glass","The Goblet of Fire","It shows what your heart wants most.","1.12"],
+["🌳👊🚗","The Whomping Willow","The Forbidden Forest","Devil's Snare","The Burrow","The car did not enjoy it either.","2.5"],
+["🎩🗣️🎶","The Sorting Hat","Dumbledore","The Fat Lady","Peeves","A new song every year.","1.7"],
+["🐶🐶🐶😴","Fluffy","Fang","Ripper","Padfoot","Three heads, one lullaby.","1.16"],
+["⚡👓🧹","Harry Potter","Cedric Diggory","Oliver Wood","Viktor Krum","The scar rather gives it away.","1.1"],
+["📚🐱⏳","Hermione Granger","Luna Lovegood","Professor Trelawney","Ginny Weasley","Books, Crookshanks and a Time-Turner.","3.21"],
+["🐺🌕🍫","Remus Lupin","Sirius Black","Fenrir Greyback","Hagrid","He is the kind one with the chocolate.","3.18"],
+["🎀🐱🐸","Dolores Umbridge","Rita Skeeter","Professor McGonagall","Petunia Dursley","Pink bows, kitten plates and a toad-like face.","5.8"],
+["🔥🐦😭","Fawkes","Hedwig","Buckbeak","Errol","His tears heal, and he bursts into flames.","2.12"],
+["🐉🥚🧹","The first Triwizard task","The Quidditch World Cup","The Yule Ball","The Battle of Hogwarts","Steal the egg, dodge the dragon.","4.20"],
+["🟡🕊️💨","The Golden Snitch","The Quaffle","A Bludger","A Remembrall","Small, gold, winged and gone.","1.10"],
+["🌱🐸🗡️","Neville Longbottom","Ron Weasley","Dean Thomas","Seamus Finnigan","Plants, Trevor and one brave swing.","7.36"],
+["🪲📰✒️","Rita Skeeter","Xenophilius Lovegood","Elphias Doge","Lee Jordan","Bug by day, gossip by night.","4.37"],
+["🧔🌂🐲","Hagrid","Mundungus","Mad-Eye Moody","Aberforth","Pink umbrella, and a weakness for dragons.","1.14"],
+["🚙☁️👦👦","The flying Ford Anglia","The Knight Bus","Hagrid's motorbike","The Hogwarts Express","They were seen by several Muggles.","2.5"],
+["🪙🏦👺","Gringotts","Borgin and Burkes","The Ministry of Magic","Honeydukes","Do not try to rob the goblins.","1.5"],
+["🧥🚫👀","The Invisibility Cloak","A Death Eater's robe","Lockhart's wardrobe","Mrs Weasley's jumper","It is one of the three Hallows too.","1.12"],
+["🐈👓👩‍🏫","Professor McGonagall","Professor Sprout","Professor Umbridge","Madam Pince","Harry sees her change in the very first lesson.","1.1"],
+["🦇🧪🖤","Severus Snape","Horace Slughorn","Lucius Malfoy","Argus Filch","Potions, black robes, and a dramatic exit.","1.8"],
+["🌙👓🐇","Luna Lovegood","Cho Chang","Nymphadora Tonks","Lavender Brown","Her name, her Spectrespecs and her Patronus.","7.32"],
+["🥶😱💋","A Dementor","An Inferius","A boggart","The Grey Lady","You do not want this kiss.","3.12"],
+["🍬👂🤢","Every Flavour Beans","Chocolate Frogs","Butterbeer","Crystallised pineapple","Dumbledore got earwax.","1.17"],
+["🚌💜🌃","The Knight Bus","The Hogwarts Express","The flying carpet","The Floo Network","Hold on to something.","3.3"],
+["🐸🍫🃏","Chocolate Frogs","Trevor","Puking Pastilles","Cauldron Cakes","The card matters more than the chocolate.","1.6"],
+["🗺️👣🤫","The Marauder's Map","The Daily Prophet","The Sneakoscope","The Vanishing Cabinet","Up to no good, naturally.","3.10"]]},
+{name:"Odd One Out", kind:"odd", q:[
+["Crookshanks","Hedwig","Errol","Pigwidgeon","He is a cat. The others are owls.","3.4"],
+["Sectumsempra","The Killing Curse","The Imperius Curse","The Cruciatus Curse","The others are the three Unforgivable Curses.","4.14"],
+["A Remembrall","The Quaffle","A Bludger","The Golden Snitch","The others are Quidditch balls.","1.10"],
+["The sword of Gryffindor","Slytherin's locket","Ravenclaw's diadem","Hufflepuff's cup","The others became Horcruxes.","6.23"],
+["Merlin","Godric Gryffindor","Rowena Ravenclaw","Helga Hufflepuff","The others founded Hogwarts.","2.9"],
+["Severus Snape","James Potter","Sirius Black","Remus Lupin","The others made the Marauder's Map.","3.18"],
+["Horace Slughorn","Gilderoy Lockhart","Remus Lupin","Quirinus Quirrell","He taught Potions. The others taught Defence.","6.8"],
+["Remus Lupin","Minerva McGonagall","Rita Skeeter","Sirius Black","He is a werewolf. The others are Animagi.","3.18"],
+["Filius Flitwick","Albus Dumbledore","Severus Snape","Phineas Nigellus Black","The others were headmasters of Hogwarts.","7.12"],
+["Striker","Seeker","Chaser","Keeper","There is no Striker in Quidditch.","1.10"],
+["Griphook","Dobby","Winky","Kreacher","He is a goblin. The others are house-elves.","1.5"],
+["Grawp","Bane","Firenze","Ronan","He is a giant. The others are centaurs.","5.30"],
+["Igor Karkaroff","Fleur Delacour","Viktor Krum","Cedric Diggory","The others were Triwizard champions.","4.16"],
+["Flourish and Blotts","Honeydukes","Zonko's","The Three Broomsticks","It is in Diagon Alley. The others are in Hogsmeade.","2.4"],
+["Ernie Macmillan","Blaise Zabini","Pansy Parkinson","Gregory Goyle","He is a Hufflepuff. The others are Slytherins.","2.11"],
+["Hannah Abbott","Luna Lovegood","Cho Chang","Padma Patil","She is a Hufflepuff. The others are Ravenclaws.","1.7"],
+["Dean Thomas","Cedric Diggory","Justin Finch-Fletchley","Susan Bones","He is a Gryffindor. The others are Hufflepuffs.","1.7"],
+["Cornelius Fudge","Lucius Malfoy","Bellatrix Lestrange","Antonin Dolohov","He was foolish, but never a Death Eater.","5.35"],
+["Percy Weasley","Kingsley Shacklebolt","Nymphadora Tonks","Mundungus Fletcher","The others joined the Order of the Phoenix.","5.4"],
+["Arthur Weasley","Cornelius Fudge","Rufus Scrimgeour","Pius Thicknesse","The others were Ministers for Magic.","7.11"],
+["A bezoar","Mandrake","Gillyweed","Devil's Snare","It is a stone. The others are plants.","1.8"],
+["Pumpkin juice","Polyjuice Potion","Veritaserum","Amortentia","It is just a drink. The others are potions.","6.9"],
+["Omnioculars","Firebolt","Nimbus Two Thousand","Cleansweep Seven","You look through them. You ride the others.","4.7"],
+["Argus Filch","Vernon Dursley","Petunia Dursley","Dudley Dursley","He is a Squib. The others are Muggles.","2.9"],
+["George Weasley","Fred Weasley","Remus Lupin","Nymphadora Tonks","He survived the Battle of Hogwarts.","7.33"],
+["Rose","James","Albus","Lily","She is Ron and Hermione's. The others are Harry and Ginny's.","7.37"],
+["Peeves","Nearly Headless Nick","The Bloody Baron","The Fat Friar","He is a poltergeist. The others are ghosts.","1.7"],
+["The Philosopher's Stone","The Elder Wand","The Resurrection Stone","The Invisibility Cloak","The others are the Deathly Hallows.","7.21"],
+["Trevor","Fang","Norbert","Aragog","He is Neville's toad. Hagrid raised the others.","1.6"],
+["Penelope Clearwater","Percy","Bill","Charlie","She was Percy's girlfriend. The others are Weasleys.","2.18"]]},
+{name:"Who Am I", kind:"who", q:[
+["I punish myself when I say too much.","I once stopped a train platform from opening.","I am a free elf!","Dobby","Kreacher","Winky","Hokey","He only wanted to keep Harry safe.","2.18"],
+["I set a teacher's robes on fire in my first year.","I once became partly a cat by mistake.","I am top of the class.","Hermione Granger","Luna Lovegood","Cho Chang","Pansy Parkinson","She did it to save Harry on his broom.","1.11"],
+["My family thought I had no magic for years.","I broke my wrist in my first flying lesson.","My toad keeps escaping.","Neville Longbottom","Ron Weasley","Colin Creevey","Dean Thomas","He bounced when they dropped him out of a window.","1.7"],
+["I wrote notes all over my old textbook.","I grew up near Lily Evans.","I turn to page 394. Well, in the films.","Severus Snape","Horace Slughorn","Sirius Black","Lucius Malfoy","His textbook made Harry the best in the class.","6.9"],
+["I read magazines upside down.","I can see thestrals.","My father edits The Quibbler.","Luna Lovegood","Ginny Weasley","Parvati Patil","Fleur Delacour","She saw her mother die when she was nine.","5.10"],
+["Olive Hornby teased me about my glasses.","I like to sit in the U-bend.","I haunt a bathroom.","Moaning Myrtle","The Grey Lady","Bertha Jorkins","Ariana Dumbledore","She went on to haunt Olive Hornby for years.","4.25"],
+["I ran away from home at sixteen.","I slept in a cave and ate rats.","I spent twelve years in Azkaban.","Sirius Black","Remus Lupin","Barty Crouch Junior","Rubeus Hagrid","He had done nothing wrong.","5.6"],
+["My robes are shabby and patched.","Snape made my potion every month.","My boggart is the moon.","Remus Lupin","Arthur Weasley","Mad-Eye Moody","Argus Filch","The potion let him keep his own mind.","3.8"],
+["I am an Auror, but very clumsy.","I once knocked over a troll-leg umbrella stand.","My hair changes colour.","Nymphadora Tonks","Hestia Jones","Bellatrix Lestrange","Ginny Weasley","The noise wakes Sirius's mother every time.","5.6"],
+["I cough politely when I want to interrupt.","I love decorative plates.","I will have order at Hogwarts!","Dolores Umbridge","Aunt Marge","Madam Pince","Rita Skeeter","Hem, hem.","5.11"],
+["I am famous for my Bat-Bogey Hex.","I wrote to someone I should not have trusted.","I have six brothers.","Ginny Weasley","Fleur Delacour","Hannah Abbott","Katie Bell","Slughorn invited her to his club after seeing the hex.","6.7"],
+["I was once turned into a ferret.","I spent a year mending a cabinet.","My father will hear about this!","Draco Malfoy","Vincent Crabbe","Percy Weasley","Zacharias Smith","The amazing bouncing ferret.","4.13"],
+["I offered Harry a biscuit instead of a detention.","I bought a first-year a racing broom.","I can sit on a wall as a cat.","Minerva McGonagall","Pomona Sprout","Poppy Pomfrey","Arabella Figg","The biscuit was a Ginger Newt.","5.12"],
+["I made my class sit a test about myself.","I let pixies loose in a classroom.","I lost my memory, but not my smile.","Gilderoy Lockhart","Horace Slughorn","Ludo Bagman","Cornelius Fudge","His favourite colour is lilac.","2.6"],
+["I own a clock that shows where my family is.","I love Celestina Warbeck's songs.","I knit a lot of jumpers.","Molly Weasley","Petunia Dursley","Augusta Longbottom","Narcissa Malfoy","The hands on the clock have their names.","6.16"],
+["I keep files on every student I have punished.","I miss the old days of chains.","My best friend is a cat.","Argus Filch","Rubeus Hagrid","Severus Snape","Mr Borgin","Fred and George have a whole drawer to themselves.","2.8"],
+["I once wanted a match replayed because I had won unfairly.","I told Harry to take a bath.","I shared a trophy, and it was a trap.","Cedric Diggory","Viktor Krum","Oliver Wood","Neville Longbottom","He was a true Hufflepuff.","4.31"],
+["I turned my head into a shark's.","I cannot say Hermione's name properly.","I am a world-famous Seeker.","Viktor Krum","Ludo Bagman","Cedric Diggory","Igor Karkaroff","She tries to teach him to say it at the ball.","4.26"],
+["My grandmother was a Veela.","I think Hogwarts food is too heavy.","I married a Weasley with a scar.","Fleur Delacour","Gabrielle Delacour","Madame Maxime","Penelope Clearwater","She said she was beautiful enough for both of them.","6.29"],
+["I moved from one Muggle house to another for a year.","I keep photographs of famous students.","I do love crystallised pineapple.","Horace Slughorn","Albus Dumbledore","Mundungus Fletcher","Elphias Doge","He was hiding from the Death Eaters.","6.4"],
+["I call my master's enemies dreadful names.","I taunt people in a baby voice.","I killed my own cousin.","Bellatrix Lestrange","Narcissa Malfoy","Alecto Carrow","Dolores Umbridge","She laughs while she fights.","5.35"],
+["I hide old treasures in a cupboard.","Kindness and a locket changed me.","I led the elves into battle.","Kreacher","Dobby","Winky","Griphook","He charged in the name of brave Regulus.","7.36"],
+["I smell of cooking sherry.","I see the Grim in everybody's teacup.","My Inner Eye never sleeps.","Sybill Trelawney","Dolores Umbridge","Charity Burbage","Septima Vector","She has made at least two real predictions.","3.16"],
+["I only drink from my own flask.","Part of my nose is missing.","CONSTANT VIGILANCE!","Mad-Eye Moody","Aberforth Dumbledore","Rufus Scrimgeour","Hagrid","That habit helped someone pretend to be him.","4.14"],
+["I ate a sweet, and my tongue grew very long.","I learned to box.","I shook Harry's hand in the end.","Dudley Dursley","Ron Weasley","Piers Polkiss","Vincent Crabbe","He did not think Harry was a waste of space.","7.3"],
+["I wrote a report about cauldron bottoms.","I fell out with my family over my job.","I came back just in time for the battle.","Percy Weasley","Arthur Weasley","Barty Crouch","Bill Weasley","He even made a joke.","7.30"],
+["I support the Tutshill Tornados.","I had a disastrous date in a tea shop.","I am the Ravenclaw Seeker.","Cho Chang","Padma Patil","Ginny Weasley","Marietta Edgecombe","It was Madam Puddifoot's, on Valentine's Day.","5.25"],
+["My quill writes things nobody said.","I was once kept in a glass jar.","I bug people. Literally.","Rita Skeeter","Dolores Umbridge","Bertha Jorkins","Pansy Parkinson","It is an acid-green Quick-Quotes Quill.","4.18"],
+["I played Seeker for Slytherin.","I left a note for the Dark Lord.","My initials are R.A.B.","Regulus Black","Rabastan Lestrange","Rubeus Hagrid","Rufus Scrimgeour","He died trying to destroy a Horcrux.","7.10"],
+["I broke my brother's nose at a funeral.","I bought half of a magic mirror.","I run a pub that smells of goats.","Aberforth Dumbledore","Mundungus Fletcher","Elphias Doge","Tom the barman","He sent Dobby to help Harry.","7.28"]]},
+{name:"Spell Duel", kind:"spell", q:[
+["The classroom door is locked and Filch is coming!","Alohomora","Lumos","Scourgify","Avis","It saves them, and leads them to a three-headed dog.","1.9"],
+["The air turns icy and all your happiness fades.","Expecto Patronum","Incendio","Stupefy","Sonorus","Think of your happiest memory.","3.12"],
+["Your worst fear steps out of the wardrobe.","Riddikulus","Protego","Silencio","Diffindo","Imagine it in roller skates.","3.7"],
+["Someone points a wand at you.","Expelliarmus","Engorgio","Aguamenti","Reparo","Harry's favourite answer to everything.","2.11"],
+["You need to split open a schoolbag.","Diffindo","Reparo","Avis","Quietus","Harry uses it to get Cedric alone for a minute.","4.20"],
+["The fireplace is cold and empty.","Incendio","Aguamenti","Evanesco","Reducio","Handy before a trip by Floo powder.","4.4"],
+["You are very thirsty, and your goblet is empty.","Aguamenti","Incendio","Defodio","Morsmordre","It pours water from your wand.","6.26"],
+["You want a spider to be the size of a dinner plate.","Engorgio","Reducio","Mobilicorpus","Silencio","Moody does this. Ron is not grateful.","4.14"],
+["Now you want that giant spider small again.","Reducio","Engorgio","Sonorus","Rennervate","Much better.","4.14"],
+["You want to hang someone upside down by the ankle.","Levicorpus","Mobilicorpus","Impedimenta","Tarantallegra","Harry tries it on Ron, who was asleep.","6.12"],
+["You need to gossip without anyone overhearing.","Muffliato","Sonorus","Quietus","Prior Incantato","It fills nearby ears with buzzing.","6.12"],
+["There is frogspawn all over the table.","Scourgify","Rictusempra","Reducto","Confundo","It cleans up almost anything.","5.3"],
+["Draco has just broken your nose.","Episkey","Avis","Stupefy","Defodio","Tonks fixes Harry with it.","6.8"],
+["You must speak to a hundred thousand Quidditch fans.","Sonorus","Silencio","Muffliato","Impervius","Ludo Bagman needs no microphone.","4.8"],
+["Someone has been Stunned and will not wake up.","Rennervate","Stupefy","Scourgify","Incarcerous","It brings Winky round at the World Cup.","4.9"],
+["You are lost in a maze and need to find north.","Point Me","Lumos","Specialis Revelio","Accio","Your wand becomes a compass.","4.31"],
+["You are playing Quidditch in the rain, in glasses.","Impervius","Aguamenti","Evanesco","Protego","Hermione saves the match with it.","3.9"],
+["You want a flock of birds, right now.","Avis","Accio","Engorgio","Sonorus","Mr Ollivander tests Krum's wand this way.","4.18"],
+["You need to dig a tunnel wide enough for a dragon.","Defodio","Reparo","Diffindo","Levicorpus","It helps them out of Gringotts.","7.26"],
+["You want to tie someone up with ropes.","Incarcerous","Petrificus Totalus","Silencio","Impedimenta","Umbridge uses it on a centaur. Bad idea.","5.33"],
+["A raven will not stop croaking in Charms.","Silencio","Sonorus","Rictusempra","Obliviate","Hermione gets it right first, of course.","5.18"],
+["You want to know the last spell a wand cast.","Prior Incantato","Specialis Revelio","Legilimens","Finite Incantatem","It shows that Harry's wand made the Dark Mark.","4.9"],
+["You are a Death Eater, and want everyone to know it.","Morsmordre","Lumos","Sectumsempra","Expulso","It puts the Dark Mark in the sky.","4.9"],
+["Something is charging at you, and you need to slow it.","Impedimenta","Tarantallegra","Rennervate","Engorgio","Harry practises it for the third task.","4.31"],
+["You want your opponent helpless with laughter.","Rictusempra","Riddikulus","Silencio","Confundo","It is the Tickling Charm.","2.11"],
+["You want your opponent's legs to dance.","Tarantallegra","Levicorpus","Locomotor Mortis","Rictusempra","Draco makes Harry do a quickstep.","2.11"],
+["You must carry someone who is unconscious.","Mobilicorpus","Levicorpus","Accio","Rennervate","They move Snape through the tunnel with it.","3.19"],
+["You need the mess in your cauldron to vanish.","Evanesco","Scourgify","Reparo","Avis","Snape does this to Harry's hard work.","5.12"],
+["You want to know what secrets an object holds.","Specialis Revelio","Prior Incantato","Lumos Maxima","Alohomora","Hermione tries it on the Prince's book.","6.9"],
+["You want the guard to become confused.","Confundo","Obliviate","Imperio","Muffliato","It made Cormac miss the last goal.","6.11"]]},
+{name:"What Came First", kind:"order", q:[
+["Harry gets his letter","Harry buys his wand","Harry is sorted","Harry fights a troll","All in his first few months of magic.","1"],
+["Quirrell teaches Defence","Lockhart teaches Defence","Lupin teaches Defence","Umbridge teaches Defence","Nobody ever lasts more than a year.","5"],
+["Dragons","The Yule Ball","The lake","The maze","Harry's very busy fourth year.","4"],
+["The diary is destroyed","The ring is destroyed","The locket is destroyed","The cup is destroyed","Four Horcruxes, four different heroes.","7.31"],
+["Cedric dies","Sirius dies","Dumbledore dies","Dobby dies","One sad loss in each of the last four books.","7.23"],
+["Fluffy","Devil's Snare","The giant chess game","The potion riddle","The way to the Philosopher's Stone.","1.16"],
+["Fudge is Minister","Scrimgeour is Minister","Thicknesse is Minister","Shacklebolt is Minister","A difficult job to keep.","7.36"],
+["Dobby's warning at Privet Drive","The flying car","The Duelling Club","The Chamber of Secrets","Harry's second year.","2"],
+["Aunt Marge inflates","Harry rides the Knight Bus","Harry gets the Marauder's Map","Sirius escapes on Buckbeak","Harry's third year.","3"],
+["Dementors attack Dudley","Harry's Ministry hearing","Dumbledore's Army is formed","The fight at the Ministry","Harry's fifth year.","5"],
+["Katie touches the necklace","Ron is poisoned","Harry kisses Ginny","Dumbledore's funeral","Harry's sixth year.","6"],
+["The seven Potters","Bill and Fleur's wedding","The Ministry break-in","The Gringotts break-in","A year without any homework.","7"],
+["Hogwarts is founded","The Triwizard Tournament begins","Dumbledore defeats Grindelwald","Harry is born","A thousand years in four steps.","4.12"],
+["Bill","Charlie","Percy","Fred","The Weasleys from oldest to youngest.","1.6"],
+["Harry gets the Nimbus Two Thousand","Draco gets a Nimbus Two Thousand and One","Harry gets the Firebolt","Ron gets a Cleansweep Eleven","A short history of brooms.","5.9"],
+["Harry meets Hagrid","Harry meets Dobby","Harry meets Sirius","Harry meets Luna","One new friend at a time.","5.10"],
+["Hermione gives up Divination","Hermione founds S.P.E.W.","Hermione traps Rita Skeeter","Hermione jinxes the sign-up sheet","She only gets fiercer.","5"],
+["Harry breathes underwater","Harry enters the maze","Voldemort gets his body back","The real Moody is found","The end of the Triwizard Tournament.","4"],
+["The Weasleys win a prize","Pettigrew's photo is in the paper","Sirius escapes from Azkaban","Scabbers runs away","A newspaper started it all.","3.19"],
+["Tom Riddle opens the Chamber","Hagrid is expelled","Voldemort attacks the Potters","Harry closes the Chamber for good","Fifty years of trouble.","2.17"],
+["Snape meets Lily","Snape becomes a Death Eater","Snape teaches at Hogwarts","Snape is headmaster","The Prince's tale.","7.33"],
+["Neville loses his toad on the train","Neville wins ten points","Neville joins Dumbledore's Army","Neville kills Nagini","What a journey.","7.36"],
+["Fred dies","Snape dies","Harry walks into the forest","Neville pulls out the sword","The Battle of Hogwarts.","7"],
+["Ron walks out","Godric's Hollow at Christmas","The silver doe appears","The locket is destroyed","A cold winter in the tent.","7.19"],
+["Xenophilius's house","Malfoy Manor","Shell Cottage","Gringotts","A busy spring.","7.26"],
+["Gregorovitch owns the Elder Wand","Grindelwald owns the Elder Wand","Dumbledore owns the Elder Wand","Draco is its master","It changes hands a lot.","7.36"],
+["Harry kisses Cho","Harry kisses Ginny","Ron kisses Hermione","Harry has three children","Romance, in order.","7.37"],
+["Ollivander sells Harry a wand","Ollivander checks the Triwizard wands","Ollivander disappears","Ollivander is rescued","He could use a holiday.","7.24"],
+["Fred and George sell joke sweets at school","The twins leave Hogwarts","The twins open their shop","George loses an ear","A career in mischief.","7.5"],
+["Moody becomes a teacher","Umbridge becomes a teacher","Slughorn becomes a teacher","The Carrows become teachers","It gets worse, then better, then much worse.","7.12"]]},
+{name:"Muddled Letters", kind:"word", q:[
+["HEDWIG","A snowy friend","Harry found the name in A History of Magic.","1.6"],
+["DOBBY","He loves clothes, especially odd ones","He often wore two different socks.","4.21"],
+["SNITCH","Catch it if you can","It ends the match.","1.10"],
+["NAGINI","She slides beside her master","She was the last Horcrux.","7.36"],
+["AZKABAN","You would not enjoy a stay here","A terrible place surrounded by sea.","3"],
+["PATRONUS","A happy memory in animal form","It can carry messages too.","3.12"],
+["HORCRUX","A very bad place to keep your soul","Slughorn regretted explaining this word.","6.23"],
+["BUCKBEAK","Bow to him first","Draco forgot to be polite.","3.6"],
+["HAGRID","Very big, with a very big heart","He cries into tablecloth-sized handkerchiefs.","1.4"],
+["MUGGLE","You are probably one of these","Unless you got a letter, of course.","1.4"],
+["LUPIN","His name hints at a wolf","Lupus is Latin for wolf.","3.5"],
+["FAWKES","Red, gold and sometimes on fire","He can carry very heavy loads.","2.12"],
+["QUAFFLE","Red ball, ten points","Chasers throw it.","1.10"],
+["DEMENTOR","Keep chocolate ready","They make the worst things come back.","3.5"],
+["GALLEON","Heavy, round and golden","Hermione turned fake ones into a secret signal.","5.19"],
+["BOGGART","Nobody knows what it looks like alone","Professor Lupin kept one in a wardrobe.","3.7"],
+["RAVENCLAW","Clever people live here","Wit beyond measure is their treasure.","1.7"],
+["WEASLEY","Red hair and hand-me-down robes","There are nine of them in the family.","1.6"],
+["KREACHER","He mutters, but he can cook","His French onion soup is excellent.","7.12"],
+["BASILISK","Do not look it in the eye","Spiders run away from it.","2.16"],
+["HOGSMEADE","A village with no Muggles","Harry's first visit was not exactly allowed.","3.10"],
+["PENSIEVE","For when your head is too full","A stone basin of silvery thoughts.","4.30"],
+["GRINGOTTS","Your money is safe, mostly","There is a warning to thieves on the doors.","1.5"],
+["THESTRAL","A bony horse with leathery wings","They are gentle, whatever people say.","5.21"],
+["SCABBERS","Not a very useful pet","He bit Goyle on the train, though.","1.6"],
+["MANDRAKE","Wear your earmuffs","A grown one's cry can kill.","2.6"],
+["PORTKEY","Touch it, and off you go","An old boot took them to the World Cup.","4.6"],
+["SLUGHORN","He collects people","His hourglass slows down for good chats.","6.4"],
+["BUTTERBEER","A warm drink for a cold day","House-elves should not have too much of it.","3.10"],
+["UMBRIDGE","Nobody's favourite teacher","Even Professor McGonagall let Peeves annoy her.","5.30"]]},
+{name:"The Potion Lab", kind:"pick", q:[
+["What is the last thing you add to Polyjuice Potion?","A bit of the person","A drop of honey","A phoenix feather","Pumpkin juice","A hair is best. Toenails work too.","2.10"],
+["What colour is Felix Felicis?","Molten gold","Deep purple","Milky white","Grass green","Drops leap from the surface like goldfish.","6.9"],
+["How does steam rise from Amortentia?","In spirals","In rings","In hearts","In sparks","It also shines like mother-of-pearl.","6.9"],
+["How many drops of Veritaserum are enough?","Three","Ten","Seven","Twenty","Snape uses this as a threat.","4.27"],
+["What does Wolfsbane Potion do for a werewolf?","He keeps his own mind","He cannot transform","He turns into a dog","He falls asleep for a week","He still changes, but he is safe to be near.","3.18"],
+["What does Skele-Gro do?","Regrows bones","Makes you thinner","Cures a cold","Grows hair","Lockhart made it necessary.","2.10"],
+["What happens when you drink Pepperup Potion?","Steam comes out of your ears","Your nose turns red","You sneeze bubbles","You hiccup sparks","It cures a cold, too.","2.8"],
+["What does the Draught of Peace do?","Calms your worries","Ends an argument","Stops you talking","Heals broken bones","Making it is not calming at all.","5.12"],
+["What does the Draught of Living Death cause?","A very deep sleep","A slow death","Invisibility","Endless hunger","Harry wins a prize for making it well.","6.9"],
+["What does an Ageing Potion do?","Makes you older","Makes you younger","Makes cheese taste better","Slows time","It did not fool the Goblet's Age Line.","4.16"],
+["What should Neville's Shrinking Solution do to Trevor?","Turn him into a tadpole","Turn him green","Make him sing","Make him invisible","With Hermione's help, it works.","3.7"],
+["What does Swelling Solution do?","Makes things bigger","Makes things float","Makes things sticky","Makes things silent","Draco's nose ends up like a small melon.","2.11"],
+["What colour is Polyjuice Potion with Harry's hair in it?","Bright gold","Dark khaki","Sick yellow","Murky brown","Hermione says he looks tasty.","7.4"],
+["How long does Polyjuice Potion take to make?","About a month","One hour","About a year","One night","You need patience, and a quiet bathroom.","2.10"],
+["What does eating gillyweed feel like?","Slimy, like octopus","Crunchy, like toast","Sweet, like jam","Hot, like pepper","Then the gills arrive.","4.26"],
+["What can cure basilisk venom?","Phoenix tears","Unicorn hair","Dragon's blood","Butterbeer","Luckily, Fawkes was crying.","2.17"],
+["What is the price of drinking unicorn blood?","A cursed half-life","Losing your voice","Turning to stone","Never sleeping again","It keeps you alive, but at a terrible cost.","1.15"],
+["What does the Elixir of Life do?","Makes you live longer","Makes you fly","Brings back the dead","Makes you rich","You must keep drinking it.","1.13"],
+["What does Hermione use Sleekeazy's Potion for?","Her hair","Her cat","Her homework","Her teeth","Too much work for every day, she says.","4.24"],
+["What soothes the cuts on Harry's hand?","Essence of murtlap","Bubotuber pus","Gillywater","Mandrake juice","Hermione brings him a bowl of it.","5.15"],
+["What heals Ron after he is Splinched?","Essence of dittany","Skele-Gro","Pepperup Potion","Dragon liver","A few drops close the wound.","7.14"],
+["What is a bezoar good for?","Saving you from most poisons","Making you invisible","Finding gold","Lighting a fire","Just push it down the person's throat.","6.18"],
+["Which of these does Harry smell in Amortentia?","Treacle tart","Fresh paint","Old socks","Peppermint","And a broomstick handle, and something flowery.","6.9"],
+["What is bubotuber pus used for, when diluted?","Curing spots","Cleaning cauldrons","Feeding dragons","Making ink","Undiluted, it burns.","4.13"],
+["Which Polyjuice ingredient does Hermione steal from Snape?","Boomslang skin","Dragon claw","Frog spawn","Moonstone","A firework in a cauldron covers for her.","2.11"],
+["What does Romilda hide a love potion in?","Chocolate Cauldrons","Butterbeer","A birthday card","Pumpkin pie","Ron eats them by mistake.","6.18"],
+["What does the potion in Voldemort's cave make you want?","Water","Food","Sleep","Music","And the only water is the lake.","6.26"],
+["What happens if you take too much Felix Felicis?","You become reckless","You turn gold","You become unlucky","You lose your hair","Too much confidence is dangerous.","6.9"],
+["How many bottles are in Snape's riddle?","Seven","Three","Five","Nine","Hermione solves it with pure logic.","1.16"],
+["Whom does Hermione fail to turn into with Polyjuice?","Millicent Bulstrode","Pansy Parkinson","Lavender Brown","Penelope Clearwater","The hair on the robes belonged to a cat.","2.12"]]},
+{name:"Lightning Round", kind:"fast", q:[
+["Errol is...","an owl","a rat","A very tired one.","2.3"],
+["The Quaffle is...","red","gold","It is about the size of a football.","1.10"],
+["Nox turns the light...","off","on","Lumos does the opposite.","3.17"],
+["Hufflepuff's first name was...","Helga","Rowena","Rowena was Ravenclaw.","2.9"],
+["Sirius turns into a...","dog","wolf","A big black one.","3.17"],
+["A Knut is worth...","less than a Sickle","more than a Sickle","Twenty-nine Knuts make one Sickle.","1.5"],
+["Viktor Krum plays...","Seeker","Chaser","For Bulgaria.","4.7"],
+["Percy is...","older than Ron","younger than Ron","And he never lets anyone forget it.","1.6"],
+["Zonko's sells...","jokes","books","Dungbombs are popular.","3.8"],
+["Flourish and Blotts sells...","books","quills","The Monster Books were a nightmare.","2.4"],
+["Madam Malkin sells...","robes","wands","Harry meets Draco there.","1.5"],
+["Eeylops sells...","owls","cats","Harry left with Hedwig.","1.5"],
+["Harry's middle name is...","James","Sirius","After his father.","7.7"],
+["Griphook is...","a goblin","an elf","Never call him an elf.","1.5"],
+["Firenze is...","a centaur","a giant","With palomino colouring.","1.15"],
+["Norbert is...","a dragon","a hippogriff","A Norwegian Ridgeback.","1.14"],
+["Nagini is...","a snake","a spider","Voldemort milks her venom.","4.1"],
+["N.E.W.T.s are taken in...","seventh year","fifth year","O.W.L.s are in fifth year.","5.12"],
+["The third Triwizard task is...","a maze","a lake","It grew on the Quidditch pitch.","4.28"],
+["Tonks works as...","an Auror","a Healer","She only just passed Stealth.","5.3"],
+["The Dursleys live at number...","four","seven","Privet Drive.","1.1"],
+["The Hogwarts Express leaves at...","eleven o'clock","nine o'clock","Do not be late.","1.6"],
+["Beauxbatons arrives by...","flying carriage","ship","Durmstrang came by ship.","4.15"],
+["Hagrid's umbrella is...","pink","green","There are bits of his old wand inside.","1.4"],
+["The Fat Friar is...","a ghost","a portrait","Hufflepuff's own.","1.7"],
+["Madam Pomfrey is in charge of...","the hospital wing","the library","Madam Pince has the library.","1.17"],
+["Bill Weasley's earring is...","a fang","a pearl","His mother is not a fan.","4.5"],
+["Mundungus Fletcher is...","a thief","a teacher","He sells stolen cauldrons.","5.5"],
+["Durmstrang teaches...","the Dark Arts","only Potions","Karkaroff saw no harm in it.","4.11"],
+["Harry's first Quidditch match is against...","Slytherin","Hufflepuff","Gryffindor won, of course.","1.11"]]},
+{name:"The Final Duel", kind:"duel", q:[
+["Whose wand has a twin core with Harry's?","Voldemort's","Dumbledore's","Snape's","Draco's","Both feathers came from one phoenix.","4.36"],
+["Who was really teaching as Professor Moody?","Barty Crouch Junior","Igor Karkaroff","Peter Pettigrew","Ludo Bagman","He was a surprisingly good teacher.","4.35"],
+["Which Horcrux is the last to be destroyed?","Nagini","The cup","The diadem","The locket","Neville made sure of it.","7.36"],
+["Which Horcrux did Voldemort never mean to make?","Harry","The ring","The diary","Nagini","A piece of soul broke off that night.","7.33"],
+["Whose death lets Harry see thestrals?","Cedric's","Sirius's","His mother's","Quirrell's","He first sees them at the start of fifth year.","5.21"],
+["Which Horcrux also held a Deathly Hallow?","The ring","The cup","The locket","The diary","The Resurrection Stone was set in it.","7.35"],
+["Who is the last of the Marauders to die?","Remus Lupin","Sirius Black","Peter Pettigrew","James Potter","He dies in the Battle of Hogwarts.","7.33"],
+["Who really gave away the Potters' hiding place?","Peter Pettigrew","Sirius Black","Severus Snape","Remus Lupin","They had switched at the last minute.","3.19"],
+["Who told Voldemort about the prophecy?","Severus Snape","Peter Pettigrew","Sybill Trelawney","Lucius Malfoy","He had only heard the first part.","6.25"],
+["How did Sirius get past the Dementors?","He turned into a dog","He stole a wand","He dug a tunnel","He bribed a guard","He was thin enough to slip through the bars.","3.19"],
+["What saved Harry as a baby?","His mother's sacrifice","His father's wand","A shield spell","The Invisibility Cloak","It was very old magic.","1.17"],
+["What was hidden inside Harry's first Snitch?","The Resurrection Stone","A tiny key","A letter","A phoenix feather","It opened at the close.","7.34"],
+["Who attacks Mr Weasley at the Ministry?","Nagini","A Dementor","Bellatrix","Lucius Malfoy","Harry sees it through her eyes.","5.21"],
+["Who sent the Dementors to Little Whinging?","Dolores Umbridge","Voldemort","Cornelius Fudge","Lucius Malfoy","She admits it to Harry's face.","5.32"],
+["Which house wins the House Cup in Harry's first year?","Gryffindor","Slytherin","Ravenclaw","Hufflepuff","Neville's ten points decided it.","1.17"],
+["Who breaks Harry's nose on the train?","Draco Malfoy","Blaise Zabini","Gregory Goyle","Cormac McLaggen","Harry had been spying on him.","6.7"],
+["How is Slytherin's locket opened?","Harry speaks to it in Parseltongue","Ron breaks the lock","Hermione finds a key","It opens by moonlight","Then Ron finishes the job.","7.19"],
+["Who is the first victim in Harry's second year?","Mrs Norris","Colin Creevey","Justin Finch-Fletchley","Hermione","Filch was heartbroken.","2.8"],
+["Who teaches Harry to make a Patronus?","Remus Lupin","Sirius Black","Dumbledore","Severus Snape","They practise on a boggart.","3.12"],
+["Who is Quidditch captain in Harry's sixth year?","Harry","Ron","Katie Bell","Ginny","The badge came with his exam results.","6.6"],
+["Where was Ravenclaw's diadem hidden?","The Room of Requirement","The Astronomy Tower","The library","Gringotts","Harry had once put it on a statue's head.","7.31"],
+["Whose wand does Harry use in the final duel?","Draco's","His own","Dumbledore's","Hermione's","Winning it mattered more than he knew.","7.36"],
+["Which spell does Harry cast to beat Voldemort?","Expelliarmus","Avada Kedavra","Stupefy","Sectumsempra","Kind to the very end.","7.36"],
+["Who pulls Harry out of the frozen pool?","Ron","Hermione","Dobby","Snape","He had finally found his way back.","7.19"],
+["What does Harry mend with the Elder Wand?","His own wand","His glasses","The castle","The Sorting Hat","He was happier with holly.","7.36"],
+["Where does Harry leave the Resurrection Stone?","In the Forbidden Forest","In Dumbledore's tomb","In the lake","In Godric's Hollow","He chooses never to look for it.","7.36"],
+["Who put the sword of Gryffindor in the frozen pool?","Severus Snape","Ron","Dobby","Griphook","The doe was his.","7.33"],
+["Why could Quirrell not touch Harry?","Lily's love protected him","Harry wore a charm","Snape cursed him","The mirror stopped him","Love like that leaves its own mark.","1.17"],
+["Who was trying to curse Harry's broom in first year?","Quirrell","Snape","Draco","Marcus Flint","Snape was trying to save him.","1.17"],
+["How did the diary get into Ginny's cauldron?","Lucius Malfoy put it there","Draco dropped it","Dobby hid it","She bought it","He did it in a crowded bookshop.","2.18"]]}
+];
+
 /* ---------- sound: effects are made live in the browser, music is music.mp3 ---------- */
 const Sound = (() => {
   let ctx, musicBus, fxBus, wet, timer, song, nextAt = 0;
@@ -874,7 +1208,7 @@ async function board(quiet){
 }
 
 
-const $ = id => document.getElementById(id), SECONDS = 20, PICK = 20, TOP = FLOORS.length;
+const $ = id => document.getElementById(id), SECONDS = 20, PICK = 20, TOP = 10, ALL = 20;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let floor = 0, round, i, results, failed, answered, tick;
 
@@ -882,9 +1216,9 @@ let floor = 0, round, i, results, failed, answered, tick;
 let lang="en";
 const th = () => lang==="th" && window.THAI;
 const t = (text,...v) => ((th()&&THAI.ui[text])||text).replace(/\{(\d)\}/g,(_,n)=>v[n]);
-const room = n => th() ? THAI.floors[n] : FLOORS[n];
+const room = n => n<TOP ? (th()?THAI.floors:FLOORS)[n] : (th()?THAI.games:GAMES)[n-TOP];
 const STATIC = []; { const w=document.createTreeWalker($("page"),NodeFilter.SHOW_TEXT); while(w.nextNode()){ const x=w.currentNode, k=x.data.trim(); if(k&&!x.parentNode.closest("#lang")) STATIC.push([x,k]); } }
-function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=8637890e"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
+function loadThai(){ return window.THAI ? Promise.resolve() : new Promise((yes,no)=>{ const s=el("script"); s.src="thai.js?v=3d67736c"; s.onload=()=>{ const c=el("style","",THAI.css); document.head.append(c); THAI.floors.forEach((f,n)=>f.q.forEach((q,k)=>{ q[6]=(FLOORS[n].q[k]||[])[6]; })); yes(); }; s.onerror=()=>{ s.remove(); no(); }; document.head.append(s); }); }
 async function speak(to){
   if(to==="th") try { await loadThai(); } catch(e){ to="en"; }
   lang=to; document.documentElement.lang=to; try { localStorage.setItem("wandlight-lang",to) } catch(e){}
@@ -909,7 +1243,17 @@ const ICONS = [
  '<path d="M6 9l9-4 10 4 9-4v26l-9 4-10-4-9 4zM15 5v26M25 9v26"/>',
  '<path d="M20 11C15 6 9 6 5 7v24c5-1 11 0 15 4 4-4 10-5 15-4V7c-4-1-10-1-15 4zM20 11v24"/>',
  '<path d="M27 30A14 14 0 1 1 18 5a12 12 0 0 0 9 25zM31 6l1.200 4.800L37 12l-4.800 1.200L31 18l-1.200-4.800L25 12l4.800-1.200z"/>',
- '<path d="M13 14h14l3 18H10zM15 14l2-6h6l2 6M20 8V4M9 36h22M20 28c-5-3-1-6 0-10 1 4 5 7 0 10"/>'];
+ '<path d="M13 14h14l3 18H10zM15 14l2-6h6l2 6M20 8V4M9 36h22M20 28c-5-3-1-6 0-10 1 4 5 7 0 10"/>',
+ '<path d="M5 21l6 7L20 13M25 14l11 13M36 14L25 27"/>',
+ '<circle cx="20" cy="20" r="15"/><path d="M14 15v2M26 15v2M12 23c3 8 13 8 16 0"/>',
+ '<circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><circle cx="12" cy="28" r="6"/><path d="M23 23h11v11H23z"/>',
+ '<path d="M12 14c0-11 17-11 17 0 0 7-9 6-9 13M20 34v1"/>',
+ '<path d="M6 34L24 16M29 4l1.500 6.500L37 12l-6.500 1.500L29 20l-1.500-6.500L21 12l6.500-1.500zM33 26v6M30 29h6"/>',
+ '<path d="M10 5h20M10 35h20M12 5c0 10 16 20 16 30M28 5c0 10-16 20-16 30"/>',
+ '<path d="M6 6h28v28H6zM13 28l7-17 7 17M15.500 22h9"/>',
+ '<path d="M8 15h24M10 15c-5 20 25 20 20 0M13 32l-3 4M27 32l3 4M16 9v.1M23 6v.1M20 2v.1"/>',
+ '<path d="M23 3L9 23h10l-3 14 15-21H21z"/>',
+ '<path d="M7 34L30 8M33 34L10 8M30 8l3-4M10 8L7 4M20 13v-6"/>'];
 const icon = (n,x,y,s,c) => `<g transform="translate(${x} ${y}) scale(${s/40})" fill="none" stroke="${c}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</g>`;
 const OWL = '<path d="M-13 0c0-19 26-19 26 0v11c0 15-26 15-26 0z" fill="#8a6a4f"/><path d="M-13-6l2-11 8 6zM13-6l-2-11-8 6z" fill="#8a6a4f"/><path d="M-8 9c0-10 16-10 16 0v5c-2 8-14 8-16 0z" fill="#d9bf95"/><circle cx="-5.500" cy="-3" r="5.500" fill="#fff3d0"/><circle cx="5.500" cy="-3" r="5.500" fill="#fff3d0"/><circle cx="-5" cy="-3" r="2.600" fill="#22140c"/><circle cx="5" cy="-3" r="2.600" fill="#22140c"/><path d="M-2 0h4l-2 5z" fill="#ff9d3c"/><path d="M-6 21v4M-2 22v4M2 22v4M6 21v4" stroke="#ff9d3c" stroke-width="2"/>';
 
@@ -923,29 +1267,30 @@ function drawSky(){
   $("sky").innerHTML = s;
   $("moon").innerHTML = '<svg class="moon" viewBox="0 0 190 190"><defs><radialGradient id="halo"><stop offset=".3" stop-color="#ffeec0" stop-opacity=".45"/><stop offset="1" stop-color="#ffeec0" stop-opacity="0"/></radialGradient></defs><circle cx="95" cy="95" r="95" fill="url(#halo)"/><circle cx="95" cy="95" r="38" fill="#fdeec4"/><g fill="#ecd49c"><circle cx="84" cy="85" r="7"/><circle cx="106" cy="104" r="9"/><circle cx="105" cy="79" r="4"/></g></svg><svg class="flyer" viewBox="0 0 64 44"><path class="wing" d="M32 22C22 2 10 4 0 10c10 2 16 10 32 14C48 20 54 12 64 10 54 4 42 2 32 22z" fill="#c9b8a0"/><ellipse cx="32" cy="25" rx="8" ry="9" fill="#e9dcc3"/><circle cx="29" cy="23" r="1.700" fill="#22140c"/><circle cx="35" cy="23" r="1.700" fill="#22140c"/><path d="M27 34h11v8H27z" fill="#fdf6e0"/><path d="M27 34l5.500 4 5.500-4" fill="none" stroke="#a33" /></svg>';
 }
-function drawTower(done){
+function drawTower(all,view){
+  const done=all-view*TOP, look=view?["#5f9a94","#3d6d70","#22454f","#6fb0a8","#8fc9c0","#2c5a5c","#5b3a86","#432a68","#d9a441"]:["#646ba3","#4a5080","#2f345e","#7078b0","#7f86bd","#3a3f6c","#8b4260","#652d4b","#c0763f"];
   const H=86, top=170, total=top+H*TOP+36, lean=[0,3,-3,2,6,-2,4,-4,1,5];
-  let s = `<svg class="art" viewBox="0 0 190 ${total}" height="${total}"><defs><linearGradient id="st"><stop stop-color="#646ba3"/><stop offset=".55" stop-color="#4a5080"/><stop offset="1" stop-color="#2f345e"/></linearGradient><linearGradient id="win" x2="0" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#ff9f40"/></linearGradient><radialGradient id="lamp"><stop stop-color="#ffc861" stop-opacity=".6"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs>`;
+  let s = `<svg class="art" viewBox="0 0 190 ${total}" height="${total}"><defs><linearGradient id="st"><stop stop-color="${look[0]}"/><stop offset=".55" stop-color="${look[1]}"/><stop offset="1" stop-color="${look[2]}"/></linearGradient><linearGradient id="win" x2="0" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#ff9f40"/></linearGradient><radialGradient id="lamp"><stop stop-color="#ffc861" stop-opacity=".6"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs>`;
   s += `<path d="M-30 ${total}c30-60 80-48 125-46s90-6 130 46z" fill="#231c45"/>`;
   /* side turret and chimney */
   const ty = top+H*4;
-  s += `<g transform="translate(8 0)"><path d="M132 ${ty+70}l16-22h28v-52h-46z" fill="#3a3f6c"/><path d="M126 ${ty}l30-62 26 62z" fill="#7b3b56"/><path d="M156 ${ty-62}v-16l15 5-15 5" fill="#ffc861" stroke="#ffc861"/><path d="M148 ${ty+36}v-16a7 7 0 0 1 14 0v16z" fill="${done>=6?'url(#win)':'#171a3d'}"/></g>`;
+  s += `<g transform="translate(8 0)"><path d="M132 ${ty+70}l16-22h28v-52h-46z" fill="${look[5]}"/><path d="M126 ${ty}l30-62 26 62z" fill="#7b3b56"/><path d="M156 ${ty-62}v-16l15 5-15 5" fill="#ffc861" stroke="#ffc861"/><path d="M148 ${ty+36}v-16a7 7 0 0 1 14 0v16z" fill="${done>=6?'url(#win)':'#171a3d'}"/></g>`;
   const cy = top+H*7;
-  s += `<path d="M24 ${cy+60}H8V${cy+6}h15z" fill="#3a3f6c"/><path d="M5 ${cy+6}h21" stroke="#7078b0" stroke-width="6"/><g fill="#b9b4d6"><circle class="smoke" cx="15" cy="${cy-6}" r="6"/><circle class="smoke" style="animation-delay:-1.700s" cx="11" cy="${cy-14}" r="8"/></g>`;
+  s += `<path d="M24 ${cy+60}H8V${cy+6}h15z" fill="${look[5]}"/><path d="M5 ${cy+6}h21" stroke="${look[3]}" stroke-width="6"/><g fill="#b9b4d6"><circle class="smoke" cx="15" cy="${cy-6}" r="6"/><circle class="smoke" style="animation-delay:-1.700s" cx="11" cy="${cy-14}" r="8"/></g>`;
   for (let r=0;r<TOP;r++){
     const n=TOP-1-r, y=top+r*H, w=104+r*3.2, w2=w+3.2, c=95+lean[r];
     s += `<path d="M${c-w/2} ${y}H${c+w/2}L${c+w2/2} ${y+H}H${c-w2/2}z" fill="url(#st)"/>`;
-    for (const [bx,by,bw] of [[-.42,16,14],[.3,24,14],[-.45,50,12],[.27,60,17],[-.36,68,13],[.34,42,9]]) s += `<rect x="${c+bx*w}" y="${y+by}" width="${bw}" height="6" rx="2" fill="#7f86bd" opacity=".45"/>`;
-    s += `<rect x="${c-w/2-5}" y="${y+H-7}" width="${w+10}" height="9" rx="3" fill="#7078b0"/>`;
+    for (const [bx,by,bw] of [[-.42,16,14],[.3,24,14],[-.45,50,12],[.27,60,17],[-.36,68,13],[.34,42,9]]) s += `<rect x="${c+bx*w}" y="${y+by}" width="${bw}" height="6" rx="2" fill="${look[4]}" opacity=".45"/>`;
+    s += `<rect x="${c-w/2-5}" y="${y+H-7}" width="${w+10}" height="9" rx="3" fill="${look[3]}"/>`;
     const lit=n<done, now=n===done, wx=c-22, wy=y+10;
     if (lit||now) s += `<circle ${now?'class="glow"':''} cx="${c}" cy="${y+40}" r="52" fill="url(#lamp)"/>`;
     const arch=`M${wx} ${wy+62}V${wy+22}a22 22 0 0 1 44 0v40z`;
     s += `<path d="${arch}" fill="#171a3d" stroke="#262a55" stroke-width="5"/>`;
     if (lit) s += `<path d="${arch}" fill="url(#win)"/>`; else if (now) s += `<path class="glow" d="${arch}" fill="#a8652f"/>`;
-    s += now&&me() ? `<g transform="translate(${c-21} ${wy+15})">${avatar(me().look,40)}</g>` : icon(n, c-14, wy+19, 28, lit?"#5a2c10":"#666ca0");
+    s += now&&me() ? `<g transform="translate(${c-21} ${wy+15})">${avatar(me().look,40)}</g>` : icon(n+view*TOP, c-14, wy+19, 28, lit?"#5a2c10":"#666ca0");
   }
   /* bent pointed roof, like an old hat */
-  s += `<path d="M28 172C64 150 66 96 82 62c10-22 32-44 60-40-18 8-22 22-18 42 6 42 18 86 44 108z" fill="#8b4260"/><path d="M104 172c4-50 0-90 12-136 4-8 14-14 26-14-18 8-22 22-18 42 6 42 18 86 44 108z" fill="#652d4b"/><path d="M22 174h146" stroke="#c0763f" stroke-width="8" stroke-linecap="round"/><path d="M142 14l2.600 6.400 6.400 2.600-6.400 2.600L142 32l-2.600-6.400L133 23l6.400-2.600z" fill="#ffc861"/><path d="M86 130a10 10 0 0 1 20 0v14H86z" fill="${done===TOP?'url(#win)':'#2a1735'}"/>`;
+  s += `<path d="M28 172C64 150 66 96 82 62c10-22 32-44 60-40-18 8-22 22-18 42 6 42 18 86 44 108z" fill="${look[6]}"/><path d="M104 172c4-50 0-90 12-136 4-8 14-14 26-14-18 8-22 22-18 42 6 42 18 86 44 108z" fill="${look[7]}"/><path d="M22 174h146" stroke="${look[8]}" stroke-width="8" stroke-linecap="round"/><path d="M142 14l2.600 6.400 6.400 2.600-6.400 2.600L142 32l-2.600-6.400L133 23l6.400-2.600z" fill="#ffc861"/><path d="M86 130a10 10 0 0 1 20 0v14H86z" fill="${done>=TOP?'url(#win)':'#2a1735'}"/>`;
   s += `<g transform="translate(150 ${top+H*3-28}) scale(.9)">${OWL}</g></svg>`;
   $("art").innerHTML = s;
 }
@@ -984,14 +1329,18 @@ function tumble(then){
 }
 
 /* ---------- game ---------- */
-function tower(){
+let view=0;
+function tower(which){
   const done = passed();
-  show("start"); drawTower(done); $("place").hidden=true;
-  $("climb").textContent = done===TOP ? t("Play the top floor again") : done ? t("Climb to floor {0}",done+1) : t("Knock on the front door");
-  $("climb").onclick = () => begin(Math.min(done,TOP-1));
+  view = typeof which==="number" ? which : done>=TOP ? 1 : 0;
+  show("start"); drawTower(done,view); $("place").hidden=true;
+  $("rules").textContent = view ? t("Every floor is a different game with 10 questions. You carry one spare candle, so one mistake is forgiven. The second sends you tumbling, but only to the start of your floor.") : t("Every floor asks 20 questions, picked at random each time. Get all 20 right to unlock the next one. If you slip, you stay on your floor and start it again. You never lose a floor you have lit.");
+  $("climb").textContent = done===ALL ? t("Play the top floor again") : done===TOP ? t("Enter the second tower") : done ? t("Climb to floor {0}",done+1) : t("Knock on the front door");
+  $("climb").onclick = () => begin(Math.min(done,ALL-1));
   $("reset").hidden = !done;
-  $("rows").replaceChildren(...FLOORS.map((f,n) => {
-    const b=el("button","floor"+(n===done?" now":""));
+  [...$("tabs").children].forEach((b,n)=>{ b.textContent=t(n?(done>=TOP?"Second tower":"Second tower (locked)"):"First tower"); b.setAttribute("aria-pressed",n===view); b.onclick=()=>{ const y=$("page").scrollTop; tower(n); $("page").scrollTo(0,y); }; });
+  $("rows").replaceChildren(...Array.from({length:TOP},(_,k) => {
+    const n=view*TOP+k, b=el("button","floor"+(n===done?" now":""));
     b.append(el("b","",room(n).name), el("span","",t(n<done?"Floor {0}, lit":n===done?"Floor {0}, open":"Floor {0}, locked",n+1)));
     b.disabled = n>done; b.onclick = () => begin(n); return b;
   }).reverse());
@@ -1018,16 +1367,16 @@ function door(){
 }
 function enter(name){ name=name.trim().replace(/\s+/g," ").slice(0,20); if(!name) return $("name").focus(); const fresh=signIn(name); Sound.wake(); Sound.play("enter"); fresh?wardrobe():tower(); }
 function drawHere(rows){
-  FLOORS.forEach((f,n) => {
-    const b=$("rows").children[TOP-1-n], old=b.querySelector(".here"); if(old) old.remove();
-    const here=rows.filter(p=>!p.me&&p.floor===n); if(!here.length) return;
+  for(let k=0;k<TOP;k++) {
+    const n=view*TOP+k, b=$("rows").children[TOP-1-k], old=b.querySelector(".here"); if(old) old.remove();
+    const here=rows.filter(p=>!p.me&&p.floor===n); if(!here.length) continue;
     const h=el("span","here"); h.innerHTML=here.slice(0,4).map(p=>avatar(p.avatar,26)).join(""); if(here.length>4) h.append("+"+(here.length-4));
     h.setAttribute("aria-label",t("{0} here",here.map(p=>p.name).join(", "))); h.title=here.map(p=>p.name).join(", "); b.append(h);
-  });
+  }
 }
 function drawRanks(rows){
   $("rankrows").hidden=!rows.length;
-  $("rankrows").replaceChildren(...rows.map((p,n)=>{ const li=el("li",p.me?"you":""), pet=el("span"), name=el("span","name",p.name); name.dataset.you=t(" (you)"); pet.innerHTML=avatar(p.avatar,44); li.append(el("span","n",n+1),pet,name,el("span","",p.floor>=TOP?t("Whole tower lit"):t("On floor {0}",p.floor+1))); return li; }));
+  $("rankrows").replaceChildren(...rows.map((p,n)=>{ const li=el("li",p.me?"you":""), pet=el("span"), name=el("span","name",p.name); name.dataset.you=t(" (you)"); pet.innerHTML=avatar(p.avatar,44); li.append(el("span","n",n+1),pet,name,el("span","",p.floor>=ALL?t("Both towers lit"):t("On floor {0}",p.floor+1))); return li; }));
 }
 function ranks(){ show("ranks"); $("rankrows").hidden=true; $("boardnote").textContent=t("Asking the owls..."); refresh(); }
 /* the tower and the leaderboard look for news every 10 seconds while they are open */
@@ -1042,18 +1391,72 @@ async function refresh(quiet){
 }
 setInterval(()=>{ if(online()&&!document.hidden) refresh(true); },10000);
 document.addEventListener("visibilitychange",()=>{ if(online()&&!document.hidden) refresh(true); });
-function begin(n){ floor=n; round=shuffle(room(n).q).slice(0,PICK); i=0; results=[]; failed=false; drawSeal(n); show("quiz"); ask(); }
-function drawCandles(){
-  $("candles").replaceChildren(...round.map((_,n) => { const c=el("i","candle "+(n<results.length?(results[n]?"lit":"out"):n===i?"now":"wait")); c.style.animationDelay=-(n*.37%3)+"s"; c.style.height=(28+n*5%13)+"px"; return c; }));
+/* every question becomes a card: what to ask, the right answer, the wrong ones, a note, and where to find it */
+function card(kind,q){
+  const at=q[q.length-1];
+  if(kind==="truth") return {kind,ask:q[1],a:q[0]==="T"?"True":"False",note:q[2],at};
+  if(kind==="odd") return {kind,ask:t("Which one does not belong?"),a:q[0],w:q.slice(1,4),note:q[4],at};
+  if(kind==="who") return {kind,ask:"",clues:q.slice(0,3),a:q[3],w:q.slice(4,7),note:q[7],at};
+  if(kind==="order") return {kind,ask:t("Put these in order"),a:q.slice(0,4),note:q[4],at};
+  if(kind==="word") return {kind,ask:q[1],a:q[0],note:q[2],at};
+  if(kind==="fast") return {kind,ask:q[0],a:q[1],w:[q[2]],note:q[3],at};
+  return {kind,ask:q[0],a:q[1],w:q.slice(2,5),note:q[5],at:q[6]};
 }
+const HOW = {truth:"True or false?",emoji:"Who or what is this?",who:"Who am I?",spell:"Which spell do you need?",order:"Tap them from first to last",word:"Unscramble the name",fast:"8 seconds. Quick!"};
+const SLOW = {order:2,word:2,who:2};
+let misses, spare, extraClues;
+function deal(n){
+  if(n<TOP) return shuffle(room(n).q).slice(0,PICK).map(q=>card("pick",q));
+  const g=n-TOP, from=(k,c)=>shuffle(room(TOP+k).q).slice(0,c).map(q=>card(room(TOP+k).kind,q));
+  if(g<9) return from(g,10);
+  return shuffle([...from(9,5), ...shuffle([0,1,2,3,4,5,6,7,8]).slice(0,5).flatMap(k=>from(k,1))]);
+}
+function begin(n){ floor=n; round=deal(n); i=0; results=[]; failed=false; misses=0; spare=n>=TOP?1:0; extraClues=8; drawSeal(n); show("quiz"); ask(); }
+function drawCandles(){
+  $("candles").style.setProperty("--n",round.length+(spare?1:0));
+  const row=round.map((_,n) => { const c=el("i","candle "+(n<results.length?(results[n]?"lit":"out"):n===i?"now":"wait")); c.style.animationDelay=-(n*.37%3)+"s"; c.style.height=(28+n*5%13)+"px"; return c; });
+  if(spare) row.push(el("i","candle spare "+(misses?"out":"lit")));
+  $("candles").replaceChildren(...row);
+}
+function choice(a,label){ const b=el("button","answer"); b.dataset.a=a; b.append(el("span","",label||a),el("span","mark")); b.onclick=()=>answer(a,b); return b; }
 function ask(){
-  const q=round[i]; answered=false; drawCandles();
+  const q=round[i], box=$("answers"); answered=false; drawCandles();
   $("count").textContent = t(failed?"{0} (practice), {1} of {2}":"{0}, {1} of {2}",room(floor).name,i+1,round.length);
-  $("question").textContent=q[0]; $("note").textContent=""; $("source").textContent=""; $("next").hidden=$("practise").hidden=true; $("quit").hidden=!failed;
-  $("answers").replaceChildren(...shuffle(q.slice(1,5)).map(a => { const b=el("button","answer"); b.dataset.a=a; b.append(el("span","",a),el("span","mark")); b.onclick=()=>answer(a,b); return b; }));
+  $("kind").textContent = HOW[q.kind]?t(HOW[q.kind]):""; $("question").textContent=q.ask; $("question").className=q.kind==="emoji"?"emoji":"";
+  $("note").textContent=""; $("source").textContent=""; $("next").hidden=$("practise").hidden=true; $("quit").hidden=!failed;
+  box.className="answers"+(q.kind==="truth"||q.kind==="fast"?" pair":q.kind==="order"?" order":"");
+  if(q.kind==="truth") box.replaceChildren(choice("True",t("True")),choice("False",t("False")));
+  else if(q.kind==="order") askOrder(q,box);
+  else if(q.kind==="word") askWord(q,box);
+  else box.replaceChildren(...shuffle([q.a,...q.w]).map(a=>choice(a)));
+  if(q.kind==="who") askWho(q,box);
   $("page").scrollTo(0,0); $("question").focus({preventScroll:true});
   clearInterval(tick); $("clock").textContent="";
-  if ($("timed").checked){ const ends=Date.now()+SECONDS*1000; const run=()=>{ const left=Math.max(0,ends-Date.now()); const sec=t("{0}s",Math.ceil(left/1000)); if(sec!==$("clock").textContent&&left<=5000&&left) Sound.play("tick"); $("clock").textContent=sec; if(!left) answer(null); }; run(); tick=setInterval(run,200); }
+  const limit = q.kind==="fast" ? 8 : $("timed").checked ? SECONDS*(SLOW[q.kind]||1) : 0;
+  if (limit){ const ends=Date.now()+limit*1000; const run=()=>{ const left=Math.max(0,ends-Date.now()); const sec=t("{0}s",Math.ceil(left/1000)); if(sec!==$("clock").textContent&&left<=5000&&left) Sound.play("tick"); $("clock").textContent=sec; if(!left) judge(false,true); }; run(); tick=setInterval(run,200); }
+}
+function askWho(q,box){
+  let shownClues=1; const more=el("button","tool"), draw=()=>{ $("question").replaceChildren(...q.clues.slice(0,shownClues).map(c=>el("span","clue",c))); more.textContent=t("Another clue ({0} left)",extraClues); more.disabled=!extraClues; more.hidden=shownClues===3; };
+  more.onclick=()=>{ if(answered||!extraClues) return; extraClues--; shownClues++; Sound.play("tap"); draw(); };
+  box.prepend(more); draw(); q.reveal=()=>{ shownClues=3; draw(); };
+}
+function askOrder(q,box){
+  let picked=[]; const go=el("button","tool go",t("Check my order"));
+  let items; do items=shuffle(q.a); while(items.join()===q.a.join());
+  const buttons=items.map(a=>{ const b=el("button","answer"); b.dataset.a=a; b.append(el("span","num"),el("span","",a),el("span","mark")); b.onclick=()=>{ const k=picked.indexOf(a); if(k>=0) picked=picked.slice(0,k); else picked.push(a); Sound.play("tap"); draw(); }; return b; });
+  const draw=()=>{ for(const b of buttons){ const k=picked.indexOf(b.dataset.a); b.classList.toggle("chosen",k>=0); b.firstChild.textContent=k>=0?k+1:""; } go.disabled=picked.length<4; };
+  go.onclick=()=>judge(picked.join("|")===q.a.join("|"));
+  q.reveal=()=>{ go.remove(); for(const b of buttons){ const right=q.a.indexOf(b.dataset.a), k=picked.indexOf(b.dataset.a); b.classList.remove("chosen"); b.classList.add(k===right?"right":"wrong"); b.firstChild.textContent=right+1; } box.replaceChildren(...buttons.sort((x,y)=>q.a.indexOf(x.dataset.a)-q.a.indexOf(y.dataset.a))); };
+  box.replaceChildren(...buttons,go); draw();
+}
+function askWord(q,box){
+  let letters; do letters=shuffle([...q.a]); while(letters.join("")===q.a);
+  let used=[]; const slots=el("div","slots"), tiles=el("div","tiles"), tools=el("div","links"), back=el("button","tool",t("Undo")), go=el("button","tool go",t("Check"));
+  const buttons=letters.map((l,n)=>{ const b=el("button","",l); b.onclick=()=>{ used.push(n); Sound.play("tap"); draw(); }; return b; });
+  const draw=()=>{ slots.replaceChildren(...letters.map((_,n)=>el("span","",n<used.length?letters[used[n]]:""))); buttons.forEach((b,n)=>b.disabled=used.includes(n)); back.disabled=!used.length; go.disabled=used.length<letters.length; };
+  back.onclick=()=>{ used.pop(); Sound.play("tap"); draw(); }; go.onclick=()=>judge(used.map(n=>letters[n]).join("")===q.a);
+  q.reveal=ok=>{ slots.classList.add(ok?"right":"wrong"); slots.replaceChildren(...[...q.a].map(l=>el("span","",l))); tiles.remove(); tools.remove(); };
+  tiles.append(...buttons); tools.append(back,go); box.replaceChildren(slots,tiles,tools); draw();
 }
 const BOOKS = ["Philosopher's Stone","Chamber of Secrets","Prisoner of Azkaban","Goblet of Fire","Order of the Phoenix","Half-Blood Prince","Deathly Hallows"];
 function source(code){
@@ -1061,17 +1464,20 @@ function source(code){
   const other={B:"The Tales of Beedle the Bard",Q:"Quidditch Through the Ages",F:"The first film"}[code]; if(other) return t(other);
   const [b,c]=String(code).split("."); return t(c?"Book {0}, {1}, chapter {2}":"Book {0}, {1}",b,t(BOOKS[b-1]),c);
 }
-function answer(a,button){
+function answer(a,button){ judge(a===round[i].a,false,button); }
+function judge(ok,late,button){
   if (answered) return; answered=true; clearInterval(tick);
-  const q=round[i], ok=a===q[1], last=i===round.length-1, first=!ok&&!failed;
-  results.push(ok); Sound.play(ok?"right":"wrong"); if(!ok) failed=true;
-  for (const b of $("answers").children){ b.disabled=true;
-    if (b.dataset.a===q[1]){ b.classList.add("right"); b.lastChild.textContent=t("Correct"); }
+  const q=round[i], last=i===round.length-1; if(!ok) misses++;
+  const first=!ok&&misses===spare+1, saved=!ok&&misses<=spare;
+  results.push(ok); Sound.play(ok?"right":"wrong"); if(first) failed=true;
+  if(q.reveal) q.reveal(ok);
+  for (const b of $("answers").querySelectorAll("button")){ b.disabled=true; if(typeof q.a!=="string"||b.dataset.a===undefined) continue;
+    if (b.dataset.a===q.a){ b.classList.add("right"); b.lastChild.textContent=t("Correct"); }
     else if (b===button){ b.classList.add("wrong"); b.lastChild.textContent=t("Your answer"); } }
   drawCandles();
-  if (ok && button){ const r=button.getBoundingClientRect(); sparks(r.right-50,r.top+r.height/2,16); }
-  $("note").textContent=(ok?t("Right!")+" ":a===null?t("Out of time.")+" ":"")+q[5]+(first?" "+t("You stay on floor {0} and start it again.",floor+1):"");
-  const from=source(q[6]); if(from){ $("source").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'; $("source").append(el("span","",from)); }
+  if (ok){ const r=(button||$("answers")).getBoundingClientRect(); sparks(button?r.right-50:r.left+r.width/2,r.top+Math.min(r.height/2,60),16); }
+  $("note").textContent=(ok?t("Right!")+" ":late?t("Out of time.")+" ":"")+q.note+(first?" "+t("You stay on floor {0} and start it again.",floor+1):saved?" "+t("Your spare candle saved you. No more mistakes!"):"");
+  const from=source(q.at); if(from){ $("source").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'; $("source").append(el("span","",from)); }
   const nx=$("next"); nx.hidden=false;
   if (last){ nx.textContent=t("See how you did"); nx.onclick=finish; }
   else if (first){ nx.textContent=t("Try this floor again"); nx.onclick=()=>begin(floor); $("practise").hidden=$("quit").hidden=false; }
@@ -1081,25 +1487,25 @@ function answer(a,button){
 }
 function step(){ i++; ask(); }
 function finish(){
-  const right=results.filter(Boolean).length, all=right===round.length, top=floor===TOP-1;
+  const right=results.filter(Boolean).length, all=!failed, top=floor===ALL-1, crossing=floor===TOP-1;
   show("end");
   if (all){
-    if (floor+1>passed()) save(floor+1); Sound.play(top?"win":"door");
-    $("scene").innerHTML = top?winScene:doorScene(floor+1);
-    $("result").textContent = top?t("The whole tower is lit"):t("{0} is open",room(floor+1).name);
-    $("verdict").textContent = top?t("Two hundred questions, ten floors, not one mistake on the way up. Nobody is going to argue with you about Harry Potter again."):t("All 20 right. {0} is glowing, and the stairs go up.",room(floor).name);
-    $("go").textContent = top?t("See your tower"):t("Climb to floor {0}",floor+2);
-    $("go").onclick = top?tower:()=>begin(floor+1);
+    if (floor+1>passed()) save(floor+1); Sound.play(top||crossing?"win":"door");
+    $("scene").innerHTML = top||crossing?winScene:doorScene(floor+1);
+    $("result").textContent = top?t("Both towers are lit"):crossing?t("The first tower is lit"):t("{0} is open",room(floor+1).name);
+    $("verdict").textContent = top?t("Twenty floors, ten games and two glowing towers. Nobody is going to argue with you about Harry Potter again."):crossing?t("Two hundred questions and not one mistake. But look: a second tower has appeared across the hills, and it likes to play games."):t(floor<TOP?"All 20 right. {0} is glowing, and the stairs go up.":"{0} is glowing, and the stairs go up.",room(floor).name);
+    $("go").textContent = top?t("See your towers"):crossing?t("Enter the second tower"):t("Climb to floor {0}",floor+2);
+    $("go").onclick = top||crossing?()=>tower(1):()=>begin(floor+1);
     const burst=()=>sparks(innerWidth*(.2+Math.random()*.6),120+Math.random()*180,28);
-    burst(); setTimeout(burst,450); if(top) for(let k=2;k<9;k++) setTimeout(burst,k*450);
+    burst(); setTimeout(burst,450); if(top||crossing) for(let k=2;k<9;k++) setTimeout(burst,k*450);
   } else {
     $("scene").innerHTML=outScene; $("result").textContent=t("So close to the stairs");
-    $("verdict").textContent=t("{0} of 20 right. You are still on floor {1}. The next door opens for all 20, and you will get a fresh mix of questions.",right,floor+1);
+    $("verdict").textContent=t(floor<TOP?"{0} of 20 right. You are still on floor {1}. The next door opens for all 20, and you will get a fresh mix of questions.":"{0} of 10 right. You are still on floor {1}. You can miss one, but not two. The next try brings a fresh mix.",right,floor+1);
     $("go").textContent=t("Try this floor again"); $("go").onclick=()=>begin(floor);
   }
   $("result").focus({preventScroll:true});
 }
-$("practise").onclick=step; $("quit").onclick=tower; $("home").onclick=tower;
+$("practise").onclick=step; $("quit").onclick=()=>tower(floor<TOP?0:1); $("home").onclick=()=>tower();
 $("reset").onclick=()=>{ if(confirm(t("Put out every window and start again from floor 1?"))){ save(0); tower(); } };
 $("keep").onclick=()=>{ const box=$("place"); box.hidden=!box.hidden; if(box.hidden) return; share(); $("placelink").value=placeLink(); $("placenote").textContent=""; box.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"}); };
 $("copyplace").onclick=async()=>{ let ok=false; try { await navigator.clipboard.writeText(placeLink()); ok=true; } catch(e){ $("placelink").focus(); $("placelink").setSelectionRange(0,999); try { ok=document.execCommand("copy"); } catch(e){} } $("placenote").textContent=t(ok?"Copied. Paste it somewhere safe, like a message to yourself.":"Press and hold the link to copy it."); };
@@ -1115,7 +1521,7 @@ async function arrive(){
 addEventListener("hashchange",()=>{ if(location.hash.startsWith("#me=")) arrive(); });
 $("enter").onsubmit=e=>{ e.preventDefault(); enter($("name").value); };
 $("seeboard").onclick=ranks; $("who").onclick=wardrobe; $("lookdone").onclick=()=>{ Sound.play("enter"); tower(); };
-$("surprise").onclick=()=>dress(randomLook()); $("fromboard").onclick=tower; $("switch").onclick=door;
+$("surprise").onclick=()=>dress(randomLook()); $("fromboard").onclick=()=>tower(); $("switch").onclick=door;
 for (const k of ["music","fx"]){ const b=$(k), draw=()=>b.setAttribute("aria-pressed",Sound.on[k]); draw(); b.onclick=()=>{ Sound.flip(k); draw(); }; }
 /* browsers only allow sound after the first tap */
 document.addEventListener("click",()=>Sound.wake(),{capture:true});

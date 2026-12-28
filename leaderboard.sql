@@ -2,7 +2,7 @@
 create table public.wandlight_players (
   id uuid primary key,
   name text not null check (char_length(name) between 1 and 20),
-  floor int not null default 0 check (floor between 0 and 10),
+  floor int not null default 0 check (floor between 0 and 20),
   avatar text not null default '00000' check (avatar ~ '^[0-7]{5}$'),
   reached_at timestamptz not null default now()
 );
