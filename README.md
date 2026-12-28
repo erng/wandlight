@@ -10,6 +10,7 @@ A Harry Potter trivia climb. Ten floors, twenty questions each, and one wrong an
 - Questions get harder as you climb, and come in a new order every time.
 - Players enter a name. Progress is saved in their own browser.
 - Music and sound effects have separate on/off buttons.
+- To change the song, replace `music.mp3` with another file of the same name.
 
 ## Turning on the shared leaderboard
 
@@ -29,7 +30,7 @@ To remove a player, delete their row from `wandlight_players` in the Table Edito
 
 ## Editing questions
 
-Everything is in `index.html`. Search for `const FLOORS`. Each question is one line:
+The questions are in `index.html`. Search for `const FLOORS`. Each question is one line:
 
 ```
 ["Question?", "Correct answer", "Wrong", "Wrong", "Wrong", "Note shown afterwards"],
@@ -39,4 +40,4 @@ The game shuffles the answers. Keep the commas and quotation marks as they are.
 
 ## Credits
 
-An unofficial fan game based on the books, not affiliated with J.K. Rowling, her publishers or Warner Bros. The artwork, theme tune and sound effects are original. The fonts are Mystery Quest, Almendra and Alegreya Sans, used under the SIL Open Font License.
+An unofficial fan game based on the books, not affiliated with J.K. Rowling, her publishers or Warner Bros. The artwork and sound effects are original. The background music is "Snowfall and Spells". The fonts are Mystery Quest, Almendra and Alegreya Sans, used under the SIL Open Font License.

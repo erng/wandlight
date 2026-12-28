@@ -16,7 +16,7 @@
 :root{--night:#14163a;--wax:#f6ecd2;--dim:#c3c2dd;--gold:#ffc861;--ink:#2e1d10;--paper:#ecdcb0;--stone:#4a5080;--good:#a5e8b0;--bad:#ffab9b;
 --title:"Mystery Quest",fantasy;--head:"Almendra",Georgia,serif;--body:"Alegreya Sans","Trebuchet MS",sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{background:var(--night);overflow-x:clip}
+html{background:var(--night);overflow-x:clip;scroll-padding-bottom:92px}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--wax);font:500 1.125rem/1.45 var(--body);overflow-x:clip}
 #sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(#0d0f2b,#1d1c4b 55%,#47305f 85%,#7a4660)}
 #sky>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -42,11 +42,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .timer{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:10px}
 .timer input{width:22px;height:22px;accent-color:var(--gold)}
 
-.top{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:14px}
-.who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 1.2rem var(--head);color:var(--gold)}
-.toggle{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;background:#23265a;border:1px solid #6a6ba8;border-radius:10px;font-size:1rem}
-.toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.toggle .slash{display:none}.toggle[aria-pressed=false]{color:var(--dim);background:none}.toggle[aria-pressed=false] .slash{display:inline}
+.who{display:block;margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 1.2rem var(--head);color:var(--gold)}
+.who:empty{display:none}
+.toggles{position:fixed;z-index:4;left:50%;bottom:16px;display:flex;gap:14px;transform:translateX(-50%)}
+.toggle{display:grid;place-items:center;width:52px;height:52px;padding:0;color:var(--gold);background:#23265a;border:2px solid var(--gold);border-radius:50%;box-shadow:0 4px 14px #0008}
+.toggle svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toggle .slash{display:none}.toggle[aria-pressed=false]{color:var(--dim);background:#191b42;border-color:#6a6ba8}.toggle[aria-pressed=false] .slash{display:inline}
 .field{display:block;margin-top:24px;font:400 1.35rem var(--head)}
 .field input{display:block;width:100%;min-height:56px;margin-top:8px;padding:8px 16px;font:700 1.3rem var(--body);color:var(--ink);background:var(--paper);border:2px solid #b8935a;border-radius:10px}
 .known{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -95,17 +96,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes open{to{transform:scaleX(.22)}}
 #end{text-align:center}#end p{margin-top:10px}
 .spark{position:fixed;z-index:5;width:8px;height:8px;margin:-4px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
-footer{max-width:560px;margin:0 auto;padding:0 18px 24px;font-size:.95rem;color:var(--dim)}
+footer{max-width:560px;margin:0 auto;padding:0 18px 92px;font-size:.95rem;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}.leaf{transform:scaleX(.22)}.flyer{display:none}}
 </style>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
 <main>
-  <div class="top"><span class="who" id="who"></span>
-    <button class="toggle" id="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg>Music</button>
-    <button class="toggle" id="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L14 11M17 3l1.300 3.700L22 8l-3.700 1.300L17 13l-1.300-3.700L12 8l3.700-1.300z"/><path class="slash" d="M3 3l18 18"/></svg>Sounds</button>
-  </div>
+  <span class="who" id="who"></span>
   <section id="door" hidden>
     <h1 tabindex="-1">Wandlight</h1>
     <p style="margin-top:12px">A Harry Potter trivia climb. Ten floors, 20 questions each, and every door is locked.</p>
@@ -148,6 +146,10 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 24px;font-size:.95rem;color:
   </section>
 </main>
 <footer>An unofficial fan game based on the books, with original artwork. Not affiliated with J.K. Rowling, her publishers or Warner Bros.</footer>
+  <div class="toggles">
+    <button class="toggle" id="music" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button class="toggle" id="fx" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L14 11M17 3l1.300 3.700L22 8l-3.700 1.300L17 13l-1.300-3.700L12 8l3.700-1.300z"/><path class="slash" d="M3 3l18 18"/></svg></button>
+  </div>
 <script>
 /* TO EDIT A QUESTION, change its line. Format:
    [question, correct answer, wrong, wrong, wrong, note shown afterwards]
@@ -365,28 +367,17 @@ const FLOORS = [
 ["Which relative gave Neville his toad?","Great-Uncle Algie","His grandmother","Great-Aunt Enid","His grandfather","The same man once dropped him out of a window."]]}
 ];
 
-/* ---------- sound: everything is made live in the browser, no audio files ---------- */
+/* ---------- sound: effects are made live in the browser, music is music.mp3 ---------- */
 const Sound = (() => {
-  let ctx, musicBus, fxBus, wet, timer, bar = 0, barAt = 0;
-  const on = {music:true, fx:true}, hz = m => 440*2**((m-69)/12), BEAT = 60/88;
+  let ctx, musicBus, fxBus, wet, timer, song, nextAt = 0;
+  const on = {music:true, fx:true}, hz = m => 440*2**((m-69)/12);
   try { for (const k in on) if (localStorage.getItem("wandlight-"+k)==="off") on[k]=false; } catch(e){}
-  /* The Wandlight theme, an original tune. Each bar: chord notes, bass, then melody as [note, beats]. */
-  const TUNE = [
-   [[62,65,69],38,[[81,1.5],[79,.5],[81,1],[74,1]]], [[62,67,71],43,[[83,1.5],[81,.5],[79,2]]],
-   [[60,64,67],36,[[76,1],[79,1],[84,1],[83,1]]],    [[62,65,69],38,[[81,4]]],
-   [[60,65,69],41,[[77,1],[81,1],[84,1.5],[81,.5]]], [[60,64,67],36,[[79,1.5],[76,.5],[72,2]]],
-   [[62,67,70],43,[[82,1],[81,.5],[79,.5],[74,1],[79,1]]], [[61,64,69],45,[[81,2],[85,1],[88,1]]],
-   [[62,65,70],46,[[86,1.5],[84,.5],[82,1],[77,1]]], [[60,64,67],36,[[84,1.5],[82,.5],[79,2]]],
-   [[60,64,69],45,[[88,1],[84,1],[81,1],[76,1]]],    [[62,65,69],38,[[77,1.5],[76,.5],[74,2]]],
-   [[62,65,70],46,[[74,.5],[77,.5],[82,1],[86,1],[84,1]]], [[60,65,69],41,[[81,2],[77,1],[84,1]]],
-   [[62,67,70],43,[[82,1],[79,1],[86,1],[82,1]]],    [[61,64,69],45,[[81,4]]]];
   function tone(bus,f,t,len,vol,type="sine",to){
     const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+len);
     g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+len);
     o.connect(g).connect(bus); o.start(t); o.stop(t+len+.05);
   }
   const bell = (bus,m,t,vol,len=1.8) => { tone(bus,hz(m),t,len,vol); tone(bus,hz(m)*3.01,t,len*.35,vol*.28); tone(bus,hz(m)*5.4,t,len*.12,vol*.16); };
-  function pad(f,t,len,vol){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type="triangle"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+len*.4); g.gain.linearRampToValueAtTime(0,t+len*1.15); o.connect(g).connect(musicBus); o.start(t); o.stop(t+len*1.2); }
   function air(t,len,from,to,vol,q=1.5){
     const b=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate), d=b.getChannelData(0); for(let n=0;n<d.length;n++) d[n]=Math.random()*2-1;
     const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=b; f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(from,t); f.frequency.exponentialRampToValueAtTime(to,t+len);
@@ -396,17 +387,25 @@ const Sound = (() => {
     ctx=c; const master=ctx.createDynamicsCompressor(); master.connect(ctx.destination);
     const len=ctx.sampleRate*2.2, ir=ctx.createBuffer(2,len,ctx.sampleRate); for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let n=0;n<len;n++) d[n]=(Math.random()*2-1)*(1-n/len)**3; }
     wet=ctx.createConvolver(); wet.buffer=ir; const wg=ctx.createGain(); wg.gain.value=.3; wet.connect(wg).connect(master);
-    musicBus=ctx.createGain(); fxBus=ctx.createGain(); for (const b of [musicBus,fxBus]){ b.connect(master); b.connect(wet); }
-    musicBus.gain.value=on.music?.5:0; fxBus.gain.value=on.fx?.9:0;
+    musicBus=ctx.createGain(); fxBus=ctx.createGain(); for (const b of [musicBus,fxBus]){ b.connect(master); } fxBus.connect(wet);
+    musicBus.gain.value=on.music?.55:0; fxBus.gain.value=on.fx?.9:0;
   }
-  function playBar(n,t){
-    const [ch,bass,mel]=TUNE[n%TUNE.length], round2=Math.floor(n/TUNE.length)%2;
-    tone(musicBus,hz(bass),t,BEAT*3.5,.2,"triangle"); for(const m of ch) pad(hz(m-12),t,BEAT*4,.035);
-    [0,1,2,1,0,1,2,1].forEach((k,q)=>tone(musicBus,hz(ch[k]+(round2&&q>3?12:0)),t+q*BEAT/2,.7,.07));
-    let at=t; for(const [m,b] of mel){ bell(musicBus,m,at,.17); at+=b*BEAT; }
+  /* Background music: music.mp3, looped with a soft crossfade. To change the song, replace that file. */
+  const FADE = 3;
+  function pump(){
+    if(!song || nextAt > ctx.currentTime+1) return;
+    const t=Math.max(nextAt,ctx.currentTime+.05), end=t+song.duration, s=ctx.createBufferSource(), g=ctx.createGain();
+    s.buffer=song; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+FADE); g.gain.setValueAtTime(1,end-FADE); g.gain.linearRampToValueAtTime(0,end);
+    s.connect(g).connect(musicBus); s.start(t); nextAt=end-FADE;
   }
-  function pump(){ while(barAt<ctx.currentTime+1.2){ playBar(bar++,barAt); barAt+=BEAT*4; } }
-  function music(){ clearInterval(timer); timer=0; if(!ctx||!on.music||document.hidden) return; barAt=Math.max(barAt,ctx.currentTime+.1); pump(); timer=setInterval(pump,300); }
+  async function music(){
+    if(!ctx||!on.music||timer) return;
+    timer=setInterval(pump,400);
+    if(!song) try {
+      const r=await fetch("music.mp3"); if(!r.ok) throw new Error(r.status);
+      const bytes=await r.arrayBuffer(); song=await new Promise((yes,no)=>ctx.decodeAudioData(bytes,yes,no)); pump();
+    } catch(e){ console.warn("Music did not load",e); clearInterval(timer); timer=0; }
+  }
   const FX = {
     tap:t=>bell(fxBus,88,t,.1,.3),
     enter:t=>{ air(t,.9,300,4200,.35); [74,78,81,86,90,93].forEach((m,k)=>bell(fxBus,m,t+.25+k*.07,.16,1.2)); },
@@ -416,11 +415,11 @@ const Sound = (() => {
     door:t=>{ tone(fxBus,62,t,1.1,.16,"sawtooth",118); air(t+.1,1.1,200,700,.3,4); [62,69,74,78,81,86].forEach((m,k)=>bell(fxBus,m,t+.8+k*.09,.2,2.2)); },
     win:t=>{ [62,66,69,74,78,81,86,90,93,98].forEach((m,k)=>bell(fxBus,m,t+k*.11,.2,2.6)); [62,66,69,74].forEach(m=>tone(fxBus,hz(m),t+1.3,3,.12,"triangle")); air(t+1.2,1.6,500,7000,.25); }
   };
-  document.addEventListener("visibilitychange",()=>{ if(!ctx) return; if(document.hidden){ clearInterval(timer); ctx.suspend(); } else ctx.resume().then(music); });
-  return { on, FX, TUNE, graph, playBar,
-    wake(){ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return; try{ graph(new C()); }catch(e){ ctx=null; return; } } if(ctx.state!=="running") ctx.resume(); if(!timer) music(); },
+  document.addEventListener("visibilitychange",()=>{ if(!ctx) return; document.hidden?ctx.suspend():ctx.resume(); });
+  return { on, FX, graph, level:()=>({song:song?song.duration:0,nextAt,gain:musicBus?musicBus.gain.value:0,state:ctx&&ctx.state}),
+    wake(){ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return; try{ graph(new C()); }catch(e){ ctx=null; return; } } if(ctx.state!=="running") ctx.resume(); music(); },
     play(n){ if(ctx&&on.fx) FX[n](ctx.currentTime+.01); },
-    flip(k){ on[k]=!on[k]; try{ localStorage.setItem("wandlight-"+k,on[k]?"on":"off") }catch(e){} this.wake(); if(!ctx) return; const b=k==="music"?musicBus:fxBus; b.gain.setTargetAtTime(on[k]?(k==="music"?.5:.9):0,ctx.currentTime,.06); if(k==="music") music(); else this.play("right"); } };
+    flip(k){ on[k]=!on[k]; try{ localStorage.setItem("wandlight-"+k,on[k]?"on":"off") }catch(e){} this.wake(); if(!ctx) return; const b=k==="music"?musicBus:fxBus; b.gain.setTargetAtTime(on[k]?(k==="music"?.55:.9):0,ctx.currentTime,.06); if(k==="music") music(); else this.play("right"); } };
 })();
 
 /* ---------- players and leaderboard ----------
